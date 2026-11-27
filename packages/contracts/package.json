@@ -1,0 +1,7 @@
+{
+  "name": "@hifive/contracts", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts", "./defaults": "./src/defaults.ts" },
+  "scripts": { "typecheck": "tsc -p .", "test": "vitest run", "lint": "tsc -p ." },
+  "dependencies": { "zod": "^3.24.1" },
+  "devDependencies": { "vitest": "^2.1.8", "typescript": "~5.7.3" }
+}

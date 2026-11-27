@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+import { buildSearchIndex } from '../lib/search-index';
+import ShopBrowser from '../components/ShopBrowser';
+const c = await loadContent();
+const idx = buildSearchIndex(c);
+---
+<Base title="Shop plants & orchard supplies" description="Browse HD and UHD fruit plants, trellis, drip irrigation and consultancy. Ask for rates on WhatsApp." path="/shop">
+  <section class="wrap py-10 md:py-16">
+    <p class="eyebrow">Shop</p><h1 class="h2 mt-3">Plants, supplies & services</h1>
+    <p class="lead mt-4">Filter by category or search. Rates are shared on WhatsApp so you always get this season’s price.</p>
+    <div class="mt-8"><ShopBrowser client:load content={c} indexUrl={`/search-index.${idx.hash}.json`} /></div>
+  </section>
+</Base>

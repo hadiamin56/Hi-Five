@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+import Gallery from '../components/Gallery';
+const c = await loadContent();
+---
+<Base title="Gallery" description="Photos of the Hi-Five nursery, orchard blocks and set-up work." path="/gallery">
+  <section class="wrap py-10 md:py-16"><p class="eyebrow">Gallery</p><h1 class="h2 mt-3">Life at the nursery</h1><div class="mt-8"><Gallery client:visible items={c.gallery} /></div></section>
+</Base>

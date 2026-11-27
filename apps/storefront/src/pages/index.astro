@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+import { Hero, Stats, Featured, Why, Seasonal, VisitText, Social, Cta } from '../components/sections';
+import Journey from '../components/Journey';
+import MapView from '../components/MapView';
+const c = await loadContent();
+const vis = c.home.sections.filter((s) => s.visible).map((s) => s.key);
+const a = c.site.address;
+---
+<Base title="Home" path="/" jsonLd={[{ '@context': 'https://schema.org', '@type': 'WebSite', name: c.site.name, url: Astro.site?.origin }]}>
+  {vis.map((k) => {
+    switch (k) {
+      case 'hero': return <Hero c={c} />;
+      case 'stats': return <Stats c={c} />;
+      case 'featured': return <Featured c={c} />;
+      case 'why': return <Why c={c} />;
+      case 'journey': return <Journey client:visible c={c} />;
+      case 'seasonal': return <Seasonal c={c} />;
+      case 'visit': return (
+        <section class="section" aria-label="Visit us"><div class="wrap grid gap-10 md:grid-cols-2 md:items-stretch">
+          <VisitText c={c} /><MapView client:visible lat={a.lat} lng={a.lng} label={c.site.name} />
+        </div></section>);
+      case 'social': return <Social c={c} />;
+      case 'cta': return <Cta c={c} />;
+    }
+  })}
+</Base>

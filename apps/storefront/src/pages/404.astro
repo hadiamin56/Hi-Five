@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+const c = await loadContent();
+---
+<Base title="Page not found" path="/404" noindex>
+  <section class="leaf-bg"><div class="wrap grid min-h-[60dvh] content-center gap-5 py-16">
+    <p class="eyebrow">Error 404</p><h1 class="h1">This row is empty.</h1>
+    <p class="lead">The page you wanted isn’t planted here. Try the shop, or ask us directly.</p>
+    <div class="flex flex-wrap gap-3"><a href="/shop" class="inline-flex min-h-13 items-center rounded-full bg-primary px-8 font-semibold text-paper hover:bg-primary-deep">Browse the shop</a><a href="/" class="inline-flex min-h-13 items-center rounded-full border-[1.5px] border-primary/70 px-8 font-semibold text-primary hover:bg-primary hover:text-paper">Back home</a></div>
+  </div></section>
+</Base>

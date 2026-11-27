@@ -1,0 +1,70 @@
+---
+import '../styles/global.css';
+import { themeVars } from '@hifive/design-tokens';
+import { loadContent } from '../lib/content';
+import { buildSearchIndex } from '../lib/search-index';
+import { createHash } from 'node:crypto';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileShell from '../components/MobileShell';
+import SearchDialog from '../components/SearchDialog';
+import Runtime from '../components/Runtime';
+import { Announcement } from '../components/sections';
+
+interface Props { title: string; description?: string; path: string; image?: string; noindex?: boolean; jsonLd?: object[]; hideChrome?: boolean; announcement?: boolean }
+const { title, description, path, image, noindex = false, jsonLd = [], hideChrome = false, announcement = true } = Astro.props;
+const c = await loadContent();
+const site = c.site;
+const origin = (import.meta.env.PUBLIC_SITE_URL ?? Astro.site?.origin ?? 'http://localhost:4321').replace(/\/$/, '');
+const url = origin + (path === '/' ? '' : path);
+const fullTitle = path === '/' ? `${site.name} | HD & UHD Fruit Plants, Sopore Kashmir` : `${title} | ${site.shortName}`;
+const desc = description ?? site.seo.description;
+const og = image ?? `${origin}/og-default.jpg`;
+const style = Object.entries(themeVars(site.theme)).map(([k, v]) => `${k}:${v}`).join(';');
+const idx = buildSearchIndex(c);
+const version = createHash('sha256').update(JSON.stringify(c)).digest('hex').slice(0, 12);
+const a = site.address;
+const local = {
+  '@context': 'https://schema.org', '@type': ['LocalBusiness', 'GardenStore'], '@id': `${origin}/#business`, name: site.name, url: origin, image: `${origin}/og-default.jpg`, logo: `${origin}/icon-512.png`,
+  description: site.seo.description, telephone: site.phones[0], email: site.email,
+  address: { '@type': 'PostalAddress', streetAddress: `${a.street}, ${a.locality}`, addressLocality: 'Sopore', addressRegion: a.region, postalCode: a.postalCode, addressCountry: a.country },
+  geo: { '@type': 'GeoCoordinates', latitude: a.lat, longitude: a.lng }, areaServed: 'Jammu and Kashmir',
+  sameAs: [site.social.facebook, site.social.youtube, site.social.instagram].filter(Boolean),
+};
+---
+<!doctype html>
+<html lang="en-IN" style={style}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content={site.theme.primary} />
+    <meta name="content-version" content={version} />
+    <meta property="og:type" content="website" /><meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} /><meta property="og:description" content={desc} />
+    <meta property="og:url" content={url} /><meta property="og:image" content={og} /><meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(local)} />
+    {jsonLd.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}
+  </head>
+  <body>
+    <a href="#main" class="sr-only-focusable fixed left-3 top-3 z-[200] rounded-full bg-paper px-4 py-2 font-semibold text-primary">Skip to content</a>
+    {!hideChrome && (<>
+      {announcement && <div class="hidden md:block"><Announcement c={c} /></div>}
+      <Header site={site} path={path} />
+    </>)}
+    <main id="main" class="vt-main" tabindex="-1"><slot /></main>
+    {!hideChrome && <Footer c={c} />}
+    {!hideChrome && (<div class="vt-nav"><MobileShell client:load site={site} initialPath={path} /></div>)}
+    {!hideChrome && <SearchDialog client:idle products={c.products.map(({ id, name, summary, pricing }) => ({ id, name, summary, pricing }))} site={site} indexUrl={`/search-index.${idx.hash}.json`} />}
+    <Runtime client:idle version={version} enableSw={import.meta.env.PROD && !noindex} />
+  </body>
+</html>

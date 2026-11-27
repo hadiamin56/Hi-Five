@@ -1,0 +1,13 @@
+---
+import '../styles/global.css';
+import { themeVars } from '@hifive/design-tokens';
+import { defaultContent } from '@hifive/contracts/defaults';
+import PreviewApp from '../components/PreviewApp';
+const style = Object.entries(themeVars(defaultContent.site.theme)).map(([k, v]) => `${k}:${v}`).join(';');
+const adminOrigin = import.meta.env.PUBLIC_ADMIN_ORIGIN ?? 'http://localhost:5173';
+---
+<!doctype html>
+<html lang="en-IN" style={style}>
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="robots" content="noindex, nofollow" /><title>Preview</title></head>
+  <body style="padding-bottom:0"><PreviewApp client:only="react" adminOrigin={adminOrigin} /></body>
+</html>

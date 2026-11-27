@@ -1,0 +1,40 @@
+/* Single source of truth for the visual system. Tailwind v4 reads @theme. */
+@theme {
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --color-primary: #1e4d2b;
+  --color-primary-deep: #123320;
+  --color-primary-soft: #dce8d2;
+  --color-accent: #b8322a;
+  --color-accent-deep: #8f241e;
+  --color-cream: #f5f0e3;
+  --color-paper: #fbf8f0;
+  --color-ink: #14231a;
+  --color-ink-soft: #3c4a41;
+  --color-bark: #6b4f36;
+  --color-line: #d9d2bd;
+
+  --radius-photo: 28px;
+  --radius-card: 20px;
+  --radius-chip: 999px;
+
+  --shadow-lift: 0 1px 0 rgb(20 35 26 / 0.04), 0 10px 24px -14px rgb(20 35 26 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --duration-fast: 140ms;
+  --duration-base: 260ms;
+  --duration-slow: 520ms;
+
+  --breakpoint-xs: 360px;
+  --breakpoint-md: 861px; /* mobile app shell ends at 860px */
+}
+
+:root {
+  --space-gutter: clamp(16px, 4vw, 40px);
+  --space-section: clamp(56px, 9vw, 120px);
+  --nav-h: 64px;
+  --appbar-h: 56px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+}

@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+const c = await loadContent();
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: c.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="FAQ" description="Answers about HD and UHD orchards, plant rates, nursery visits and consultancy." path="/faq" jsonLd={[ld]}>
+  <section class="wrap max-w-3xl py-10 md:py-16"><p class="eyebrow">FAQ</p><h1 class="h2 mt-3">Questions growers ask</h1>
+    <div class="mt-8 divide-y divide-line border-y border-line">
+      {c.faq.map((f) => (<details class="group py-1"><summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 font-display text-xl [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full border border-line transition-transform group-open:rotate-45">+</span></summary><p class="pb-5 text-ink-soft">{f.a}</p></details>))}
+    </div></section>
+</Base>
