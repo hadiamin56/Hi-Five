@@ -1,15 +1,21 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content';
+import PageBanner from '../components/PageBanner.astro';
 import ContactForm from '../components/ContactForm';
 import MapView from '../components/MapView';
 import { VisitText } from '../components/sections';
 const c = await loadContent(); const a = c.site.address;
 ---
 <Base title="Contact & enquiry" description="Call, WhatsApp or send an enquiry. Visit the nursery on Seelo-Dangerpora Link Road, Sopore." path="/contact" jsonLd={[{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Hi-Five Agro Skills' }]}>
-  <section class="wrap py-10 md:py-16"><div class="grid gap-12 md:grid-cols-12">
-    <div class="md:col-span-7"><p class="eyebrow">Contact</p><h1 class="h2 mt-3">Tell us about your land</h1><p class="lead mt-4">Share the crop, area and location. We reply with availability and rates.</p><div class="mt-8"><ContactForm client:load /></div></div>
-    <aside class="md:col-span-5"><VisitText c={c} /></aside>
+  <PageBanner eyebrow="Contact" title="Tell us about your land" lead="Share the crop, area and location. We reply with availability and rates." image="hero-orchard" crumbs={[['Contact']]} />
+  <section class="wrap py-10 md:py-14"><div class="grid gap-12 md:grid-cols-12">
+    <div class="md:col-span-7"><ContactForm client:load /></div>
+    <aside class="grid content-start gap-8 md:col-span-5">
+      <VisitText c={c} />
+      <section class="card p-5" aria-labelledby="next-h"><h2 id="next-h" class="font-display text-xl">What happens next</h2>
+        <ol class="mt-4 grid gap-4">{[['We read your enquiry', 'Usually the same day.'], ['We reply on the number you gave', 'With availability and rates for your crop and area.'], ['You visit or we plan together', 'Walk the nursery, or we plan the block with you.']].map(([t, d], i) => <li class="flex gap-3"><span class="grid size-8 shrink-0 place-items-center rounded-full bg-primary font-display text-paper">{i + 1}</span><span><b class="block">{t}</b><span class="text-ink-soft">{d}</span></span></li>)}</ol></section>
+    </aside>
   </div>
   <div class="mt-14 h-[360px] md:h-[440px]"><MapView client:visible lat={a.lat} lng={a.lng} label={c.site.name} /></div></section>
 </Base>

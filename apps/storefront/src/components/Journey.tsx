@@ -68,7 +68,7 @@ export default function Journey({ c }: { c: Content }) {
   const autoplaying = playing && !reduced;
 
   return (
-    <section ref={root} className="section" aria-roledescription="carousel" aria-label="How we build your orchard" {...edit('home.sections.journey', 'section')}
+    <section ref={root} className="section bg-paper" aria-roledescription="carousel" aria-label="How we build your orchard" {...edit('home.sections.journey', 'section')}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') holds.current.hover = true; }} onPointerLeave={() => { holds.current.hover = false; }}
       onFocus={() => { holds.current.focus = true; }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) holds.current.focus = false; }}>
       <div className="wrap">

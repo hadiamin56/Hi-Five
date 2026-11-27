@@ -1,0 +1,19 @@
+---
+import { PHOTO_SIZES } from '@hifive/contracts/defaults';
+import { Picture } from './Picture';
+interface Props { eyebrow: string; title: string; lead?: string; image?: keyof typeof PHOTO_SIZES; crumbs?: [string, string?][] }
+const { eyebrow, title, lead, image, crumbs = [] } = Astro.props;
+const [w, h] = image ? PHOTO_SIZES[image] : [0, 0];
+---
+<section class="border-b border-line bg-paper">
+  <div class="wrap grid items-center gap-6 py-8 md:grid-cols-12 md:gap-12 md:py-12">
+    <div class={image ? 'md:col-span-7' : 'md:col-span-12'}>
+      {crumbs.length > 0 && <nav aria-label="Breadcrumb" class="flex flex-wrap items-center text-sm text-ink-soft"><a href="/" class="inline-flex min-h-11 min-w-11 items-center hover:underline">Home</a>{crumbs.map(([label, href]) => <><span aria-hidden="true"> / </span>{href ? <a href={href} class="inline-flex min-h-11 min-w-11 items-center hover:underline">{label}</a> : <span aria-current="page" class="inline-flex min-h-11 items-center">{label}</span>}</>)}</nav>}
+      <p class="eyebrow mt-3">{eyebrow}</p>
+      <h1 class="h1 mt-2 max-w-3xl">{title}</h1>
+      {lead && <p class="lead mt-4">{lead}</p>}
+      <slot />
+    </div>
+    {image && <div class="photo aspect-[16/8] md:col-span-5 md:aspect-[16/10]"><Picture image={{ id: image, alt: '', width: w, height: h }} priority sizes="(max-width: 860px) 100vw, 460px" /></div>}
+  </div>
+</section>

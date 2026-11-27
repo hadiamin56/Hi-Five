@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content';
+import PageBanner from '../components/PageBanner.astro';
+import { Packages } from '../components/sections';
 import { Picture } from '../components/Picture';
 import { whatsappUrl } from '@hifive/contracts';
 const c = await loadContent();
 ---
 <Base title="Services" description="Plants and rootstocks, turnkey orchard establishment, and pruning training and consultancy in Sopore, Kashmir." path="/services" jsonLd={[{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Hi-Five Agro Skills services', itemListElement: c.services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.title, description: s.summary })) }]}>
-  <section class="wrap pt-10 md:pt-16"><p class="eyebrow">Services</p><h1 class="h1 mt-3 max-w-3xl">Everything from first plant to full canopy</h1><p class="lead mt-4">Buy plants alone, or let us plan and build the whole orchard with you.</p></section>
+  <PageBanner eyebrow="Services" title="Everything from first plant to full canopy" lead="Buy plants alone, or let us plan and build the whole orchard with you." image="orchard-rows" crumbs={[['Services']]} />
   <div class="wrap grid gap-14 py-12 md:gap-20 md:py-20">
     {c.services.map((s, i) => (
       <section id={s.id} class="grid items-center gap-8 md:grid-cols-12 md:gap-14" aria-labelledby={`${s.id}-h`}>
@@ -18,6 +20,9 @@ const c = await loadContent();
           <a href={whatsappUrl(c.site, `Hello ${c.site.shortName}, I would like to know more about: ${s.title}.`)} target="_blank" rel="noopener" data-track="whatsapp_service" class="mt-6 inline-flex min-h-12 items-center rounded-full bg-primary px-7 font-semibold text-paper hover:bg-primary-deep">Ask about this service</a>
         </div>
       </section>))}
+  </div>
+  <Packages c={c} bg="bg-paper" />
+  <div class="wrap py-12 md:py-16">
     <aside class="card flex flex-wrap items-center justify-between gap-4 p-6 md:p-8"><div><h2 class="font-display text-xl">Not sure how many plants you need?</h2><p class="mt-1 text-ink-soft">Estimate plant counts from your land area and spacing.</p></div><a href="/calculator" class="inline-flex min-h-12 items-center rounded-full border-[1.5px] border-primary/70 px-7 font-semibold text-primary hover:bg-primary hover:text-paper">Open plant calculator</a></aside>
   </div>
 </Base>

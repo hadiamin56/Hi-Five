@@ -1,9 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content';
+import PageBanner from '../components/PageBanner.astro';
 import Gallery from '../components/Gallery';
 const c = await loadContent();
 ---
 <Base title="Gallery" description="Photos of the Hi-Five nursery, orchard blocks and set-up work." path="/gallery">
-  <section class="wrap py-10 md:py-16"><p class="eyebrow">Gallery</p><h1 class="h2 mt-3">Life at the nursery</h1><div class="mt-8"><Gallery client:visible items={c.gallery} /></div></section>
+  <PageBanner eyebrow="Gallery" title="Life at the nursery" lead="Orchards, plants, equipment and grower training, in our own photos." image="orchard-bloom" crumbs={[['Gallery']]} />
+  <section class="wrap py-8 md:py-12"><div><Gallery client:load all={c.gallery} /></div></section>
 </Base>

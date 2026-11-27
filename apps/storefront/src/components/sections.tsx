@@ -97,7 +97,7 @@ export function Featured({ c }: P) {
 export function Why({ c }: P) {
   const edit = useEdit();
   return (
-    <section className="section bg-paper" aria-labelledby="why-h" {...edit('home.sections.why', 'section')}>
+    <section className="section" aria-labelledby="why-h" {...edit('home.sections.why', 'section')}>
       <div className="wrap grid gap-10 md:grid-cols-12">
         <div className="md:col-span-4"><p className="eyebrow">Why Hi-Five</p><h2 id="why-h" className="h2 mt-3">Grown for the modern orchard</h2></div>
         <ol className="grid gap-x-10 gap-y-8 sm:grid-cols-2 md:col-span-8">
@@ -119,7 +119,7 @@ export function Seasonal({ c }: P) {
   const items = s.productIds.map((id) => c.products.find((p) => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p);
   if (!items.length) return null;
   return (
-    <section className="section" aria-labelledby="seasonal-h" {...edit('home.sections.seasonal', 'section')}>
+    <section className="section bg-paper" aria-labelledby="seasonal-h" {...edit('home.sections.seasonal', 'section')}>
       <div className="wrap">
         <p className="eyebrow">In season</p>
         <h2 id="seasonal-h" className="h2 mt-3" {...edit('home.seasonal.title')}>{s.title}</h2>
@@ -145,6 +145,70 @@ export function Training({ c }: P) {
           <ul className="mt-5 grid gap-2" role="list">{t.points.map((p, i) => <li key={i} className="flex items-start gap-3"><span aria-hidden className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-[11px] text-paper">✓</span><span {...edit(`home.training.points.${i}`)}>{p}</span></li>)}</ul>
           <a href={t.cta.href} className={`${btn} mt-7 bg-primary text-paper hover:bg-primary-deep`} {...edit('home.training.cta', 'button')}>{t.cta.label}</a>
         </div>
+      </div>
+    </section>
+  );
+}
+
+export function Fruit({ c }: P) {
+  const edit = useEdit(); const f = c.home.fruit;
+  return (
+    <section className="section bg-paper" aria-labelledby="fruit-h" {...edit('home.sections.fruit', 'section')}>
+      <div className="wrap">
+        <div className="max-w-2xl"><p className="eyebrow">Plants</p><h2 id="fruit-h" className="h2 mt-3" {...edit('home.fruit.title')}>{f.title}</h2><p className="lead mt-3" {...edit('home.fruit.lead')}>{f.lead}</p></div>
+        <ul className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5" role="list">
+          {f.items.map((it, i) => (
+            <li key={it.name} data-reveal style={{ ['--reveal-delay' as string]: `${(i % 4) * 60}ms` }} {...edit(`home.fruit.items.${i}`, 'product')}>
+              <a href={it.href} className="group relative block overflow-hidden rounded-[var(--radius-card)] bg-primary-soft focus-visible:outline-offset-2">
+                {it.image ? <div className="photo aspect-[4/3] !rounded-none"><Picture image={it.image} sizes="(max-width: 860px) 46vw, 280px" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.05]" /></div>
+                  : <div className="grid aspect-[4/3] place-content-center gap-1 border-2 border-dashed border-primary/30 bg-primary-soft/50 text-center text-primary"><span className="font-display text-xl">{it.name}</span><span className="text-sm font-semibold underline underline-offset-4">Ask availability →</span></div>}
+                {it.image && <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/70 to-transparent px-3 pb-2.5 pt-8 font-display text-lg text-paper">{it.name}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Packages({ c, bg = 'bg-cream' }: P & { bg?: string }) {
+  const edit = useEdit();
+  return (
+    <section className={`section ${bg}`} aria-labelledby="pkg-h" {...edit('home.sections.packages', 'section')}>
+      <div className="wrap">
+        <div className="max-w-2xl"><p className="eyebrow">Ways to work with us</p><h2 id="pkg-h" className="h2 mt-3">Pick the level of help you need</h2><p className="lead mt-3">Buy plants alone, add the structure, or hand us the whole orchard. Rates are shared on WhatsApp.</p></div>
+        <ul className="mt-9 grid gap-4 md:grid-cols-3 md:gap-6" role="list">
+          {c.packages.map((p, i) => (
+            <li key={p.id} data-reveal style={{ ['--reveal-delay' as string]: `${i * 70}ms` }} className={`card flex flex-col p-6 ${p.featured ? 'border-2 border-primary' : 'border border-line'}`} {...edit(`packages.${i}`, 'product')}>
+              <span className={`chip w-fit ${p.featured ? '!bg-primary !text-paper' : ''}`}>{p.tag}</span>
+              <h3 className="mt-4 font-display text-xl">{p.title}</h3><p className="mt-2 text-ink-soft">{p.summary}</p>
+              <ul className="mt-4 grid gap-2 text-[15px]" role="list">{p.points.map((pt) => <li key={pt} className="flex items-start gap-3"><span aria-hidden className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-primary-soft text-[11px] text-primary">✓</span>{pt}</li>)}</ul>
+              <a href={whatsappUrl(c.site, `Hello ${c.site.shortName}, I am interested in the "${p.title}" option.`)} target="_blank" rel="noopener" data-track="whatsapp_package" className={`mt-auto inline-flex min-h-12 items-center justify-center rounded-full px-6 font-semibold ${p.featured ? 'bg-primary text-paper hover:bg-primary-deep' : 'border-[1.5px] border-primary/70 text-primary hover:bg-primary hover:text-paper'}`}><WhatsAppIcon /> Ask about this</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+export function Mosaic({ c }: P) {
+  const edit = useEdit(); const m = c.home.mosaic;
+  return (
+    <section className="section bg-cream" aria-labelledby="mosaic-h" {...edit('home.sections.mosaic', 'section')}>
+      <div className="wrap">
+        <div className="max-w-2xl"><p className="eyebrow">In the field</p><h2 id="mosaic-h" className="h2 mt-3" {...edit('home.mosaic.title')}>{m.title}</h2><p className="lead mt-3" {...edit('home.mosaic.lead')}>{m.lead}</p></div>
+        <ul className="mt-9 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5" role="list">
+          {m.items.map((it, i) => (
+            <li key={it.label} className="relative overflow-hidden rounded-[var(--radius-card)] bg-primary-soft" data-reveal {...edit(`home.mosaic.items.${i}`, 'product')}>
+              <a href={it.href} className="group block aspect-[4/3]">
+                <Picture image={it.image} sizes="(max-width: 860px) 46vw, 380px" className="size-full object-cover transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]" />
+                <span className="absolute left-2.5 bottom-2.5 chip">{it.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

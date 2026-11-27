@@ -6,7 +6,7 @@ import { useDraft } from '../lib/queries';
 import { schemaAt } from '../lib/schema';
 import { useEditor } from '../store/editor';
 
-const TABS = [['site', 'Business & contact'], ['about', 'Our story'], ['faq', 'FAQ'], ['categories', 'Categories'], ['gallery', 'Gallery'], ['home', 'Homepage (all)']] as const;
+const TABS = [['site', 'Business & contact'], ['about', 'Our story'], ['services', 'Services'], ['packages', 'Packages'], ['faq', 'FAQ'], ['categories', 'Categories'], ['gallery', 'Gallery'], ['home', 'Homepage (all)']] as const;
 export default function ContentPage() {
   const q = useDraft(); const { draft, save } = useEditor(); const edit = useEditor((s) => s.edit); const [tab, setTab] = useState<(typeof TABS)[number][0]>('site');
   const issues = useMemo(() => { if (!draft || !q.data) return {}; const r = Content.safeParse({ ...draft, products: q.data.content.products }); return r.success ? {} : Object.fromEntries(r.error.issues.map((i) => [i.path.join('.'), i.message])); }, [draft, q.data]);

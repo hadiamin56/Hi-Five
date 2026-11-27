@@ -13,8 +13,8 @@ import { schemaAt } from '../lib/schema';
 import { useEditor, type Viewport } from '../store/editor';
 
 const WIDTH: Record<Viewport, number | string> = { desktop: '100%', tablet: 820, mobile: 390 };
-const SECTION_FIELDS: Record<string, string | null> = { hero: 'home.hero', stats: 'home.stats', why: 'home.why', journey: 'home.journey', seasonal: 'home.seasonal', cta: 'home.cta', featured: null, visit: null, social: null };
-const SECTION_LABEL: Record<string, string> = { hero: 'Hero', stats: 'Stats strip', featured: 'Featured collections', why: 'Why choose us', journey: 'Process carousel', seasonal: 'Seasonal picks', visit: 'Visit / map', social: 'Social follow', cta: 'Final call to action' };
+const SECTION_FIELDS: Record<string, string | null> = { hero: 'home.hero', stats: 'home.stats', why: 'home.why', journey: 'home.journey', seasonal: 'home.seasonal', cta: 'home.cta', fruit: 'home.fruit', mosaic: 'home.mosaic', packages: 'packages', training: 'home.training', featured: null, visit: null, social: null };
+const SECTION_LABEL: Record<string, string> = { hero: 'Hero', stats: 'Stats strip', featured: 'Featured collections', why: 'Why choose us', journey: 'Process carousel', seasonal: 'Seasonal picks', fruit: 'Our fruit strip', mosaic: 'Photo mosaic', packages: 'Ways to work with us', training: 'Training band', visit: 'Visit / map', social: 'Social follow', cta: 'Final call to action' };
 
 function issuesOf(c: unknown) { const r = Content.safeParse(c); return r.success ? {} : Object.fromEntries(r.error.issues.map((i) => [i.path.join('.'), i.message])); }
 

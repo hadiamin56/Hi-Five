@@ -37,10 +37,19 @@ function Lightbox({ items, start }: { items: Item[]; start: number }) {
   );
 }
 
-export default function Gallery({ items }: { items: Item[] }) {
+const LABEL: Record<string, string> = { all: 'All', orchard: 'Orchards', nursery: 'Nursery', fruit: 'Fruit', training: 'Training', equipment: 'Equipment' };
+
+export default function Gallery({ all }: { all: Item[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [tag, setTag] = useState('all');
+  const tags = ['all', ...new Set(all.map((g) => g.tag))];
+  const items = tag === 'all' ? all : all.filter((g) => g.tag === tag);
   return (
     <>
+      <div className="mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter photos">
+        {tags.map((t) => <button key={t} type="button" aria-pressed={tag === t} onClick={() => setTag(t)} className={`inline-flex min-h-11 items-center rounded-full border-[1.5px] px-4 text-sm font-semibold transition-colors ${tag === t ? 'border-primary bg-primary text-paper' : 'border-line text-ink-soft hover:border-primary hover:text-primary'}`}>{LABEL[t] ?? t}</button>)}
+      </div>
+      <p className="sr-only" role="status">{items.length} photos</p>
       <ul className="columns-2 gap-3 md:columns-3 md:gap-5 [&>li]:mb-3 md:[&>li]:mb-5" role="list">
         {items.map((g, i) => (
           <li key={g.image.id} className="break-inside-avoid">

@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { loadContent } from '../../lib/content';
+import PageBanner from '../../components/PageBanner.astro';
 import { Picture } from '../../components/Picture';
 const c = await loadContent();
 ---
 <Base title="Categories" description="Apple, walnut, stone fruit, orchard infrastructure and consultancy from Hi-Five Agro Skills." path="/category">
-  <section class="wrap py-10 md:py-16">
-    <p class="eyebrow">Categories</p><h1 class="h2 mt-3">Choose a category</h1>
-    <ul class="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6" role="list">
+  <PageBanner eyebrow="Categories" title="Choose a category" lead="Plants, orchard infrastructure and consultancy, grouped the way growers shop." image="orchard-bloom" crumbs={[['Categories']]} />
+  <section class="wrap py-10 md:py-14">
+    <ul class=" grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6" role="list">
       {c.categories.map((cat) => (
         <li><a href={`/category/${cat.id}`} class="group block">
           <div class="photo aspect-[5/4]"><Picture image={cat.image} sizes="(max-width: 860px) 50vw, 33vw" className="transition-transform duration-[var(--duration-slow)] group-hover:scale-[1.04]" /></div>

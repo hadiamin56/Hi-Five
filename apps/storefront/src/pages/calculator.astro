@@ -1,13 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content';
+import PageBanner from '../components/PageBanner.astro';
 import Calculator from '../components/Calculator';
 const c = await loadContent();
 ---
 <Base title="Plant calculator" description="Estimate how many fruit plants an orchard block needs from its area (kanal, marla, acre, hectare) and row and plant spacing." path="/calculator">
-  <section class="wrap max-w-4xl py-10 md:py-16">
-    <p class="eyebrow">Planning tool</p><h1 class="h1 mt-3">Plant calculator</h1>
-    <p class="lead mt-4">A quick estimate of how many plants a block needs. Spacing depends on variety, rootstock and system, so treat this as a starting point and confirm with our team.</p>
-    <div class="mt-8"><Calculator client:load site={c.site} /></div>
+  <PageBanner eyebrow="Planning tool" title="Plant calculator" lead="A quick estimate of how many plants a block needs. Spacing depends on variety, rootstock and system, so treat it as a starting point and confirm with our team." image="orchard-rows" crumbs={[['Services', '/services'], ['Calculator']]} />
+  <section class="wrap max-w-5xl py-10 md:py-14">
+    <div><Calculator client:load site={c.site} /></div>
   </section>
 </Base>

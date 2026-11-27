@@ -84,6 +84,23 @@ export const defaultContent: Content = {
       lead: 'Popular HD plants to reserve early. Quantities are limited by nursery stock.',
       productIds: ['apple-gala', 'apple-red-delicious', 'walnut-chandler', 'cherry'],
     },
+    fruit: {
+      title: 'Our fruit', lead: 'Eight crops grown for modern orchards. Tap one to see plants and ask for rates.',
+      items: [
+        { name: 'Apple', href: '/category/apple', image: I('apples-red', 'Red apples on a branch') }, { name: 'Walnut', href: '/category/walnut', image: I('walnuts', 'Green walnut husks and a split walnut') },
+        { name: 'Cherry', href: '/product/cherry', image: I('cherries', 'Dark red cherries among leaves') }, { name: 'Plum', href: '/product/plum', image: I('plums', 'Blue-purple plums on a branch') },
+        { name: 'Kiwi', href: '/product/kiwi', image: I('kiwi-fruit', 'Kiwi fruit hanging among leaves') }, { name: 'Persimmon', href: '/product/persimmon', image: I('persimmons', 'Bright orange persimmons') },
+        { name: 'Apricot', href: '/shop' }, { name: 'Pomegranate', href: '/shop' },
+      ],
+    },
+    mosaic: {
+      title: 'Life at the nursery', lead: 'From young saplings to trained orchards, a look at the work we do.',
+      items: [
+        { label: 'Orchard in bloom', href: '/gallery', image: I('orchard-bloom', 'An apple orchard in blossom with mountains behind') }, { label: 'Nursery plants', href: '/shop', image: I('saplings-grow-bags', 'Young saplings in black grow bags') },
+        { label: 'Trellis systems', href: '/services#orchard-setup', image: I('trellis-system', 'A pole and wire trellis in an orchard') }, { label: 'Drip irrigation', href: '/product/drip-irrigation', image: I('drip-sapling', 'A drip line beside a young sapling') },
+        { label: 'Grower training', href: '/services#consultancy', image: I('field-demonstration', 'A trainer showing pruning to growers') }, { label: 'Weed-control mats', href: '/product/weed-control-mats', image: I('weed-mats', 'Rolls of black weed-control mat') },
+      ],
+    },
     training: {
       eyebrow: 'Training & consultancy',
       title: 'Learn it in the orchard, not from a manual.',
@@ -95,7 +112,8 @@ export const defaultContent: Content = {
     cta: { title: 'Ready to plant? Talk to the nursery.', lead: 'Tell us your land size and crop. We reply on WhatsApp with availability and rates.' },
     sections: [
       { key: 'hero', visible: true }, { key: 'stats', visible: true }, { key: 'featured', visible: true },
-      { key: 'why', visible: true }, { key: 'journey', visible: true }, { key: 'seasonal', visible: true }, { key: 'training', visible: true },
+      { key: 'fruit', visible: true }, { key: 'why', visible: true }, { key: 'journey', visible: true }, { key: 'packages', visible: true }, { key: 'seasonal', visible: true },
+      { key: 'mosaic', visible: true }, { key: 'training', visible: true },
       { key: 'visit', visible: true }, { key: 'social', visible: true }, { key: 'cta', visible: true },
     ],
   },
@@ -118,6 +136,11 @@ export const defaultContent: Content = {
     { id: 'plants', title: 'Plants & rootstocks', summary: 'High-density and ultra-high-density fruit plants and apple budwood, grown for modern orchards.', points: ['Apple: Gala, Delicious, Granny Smith', 'Walnut: Chandler, Franquette', 'Cherry, kiwi, persimmon, plum, apricot, pomegranate'], image: I('saplings-grow-bags', 'Young fruit saplings growing in black grow bags') },
     { id: 'orchard-setup', title: 'Turnkey orchard establishment', summary: 'Complete set-up of a modern orchard, from layout to the last plant tie.', points: ['Trellis systems', 'G.I. poles and concrete posts', 'Drip irrigation', 'Weed-control mats and plant ties'], image: I('trellis-system', 'A trellis system of poles and wires standing in an orchard with mountains behind') },
     { id: 'consultancy', title: 'Training & consultancy', summary: 'Expert planning, pruning guidance and ongoing support for commercial fruit growers.', points: ['Orchard planning', 'Pruning consultancy', 'Field demonstrations', 'Ongoing grower support'], image: I('pruning-training', 'A Hi-Five trainer demonstrating pruning to growers') },
+  ],
+  packages: [
+    { id: 'plants-only', title: 'Plants only', tag: 'Start here', summary: 'Choose your varieties and collect plants from the nursery.', points: ['HD and UHD fruit plants', 'Apple budwood on request', 'Planting-time guidance'], featured: false },
+    { id: 'plants-setup', title: 'Plants + set-up', tag: 'Most chosen', summary: 'Plants together with the structure they need to thrive.', points: ['Plants and rootstocks', 'Trellis, G.I. poles and posts', 'Drip irrigation and weed mats', 'Plant ties'], featured: true },
+    { id: 'turnkey', title: 'Full turnkey orchard', tag: 'We do it all', summary: 'Planning to planting, with support as the block matures.', points: ['Site and variety planning', 'Complete orchard set-up', 'Pruning consultancy', 'Ongoing grower support'], featured: false },
   ],
   categories: [
     { id: 'apple', name: 'Apple', kind: 'plants', blurb: 'Gala and Delicious strains plus Granny Smith, on HD and UHD systems.', image: I('apples-on-tree', 'Red apples ripening on a tree') },
@@ -168,5 +191,6 @@ export const defaultContent: Content = {
       'apples-on-tree': 'Red apples ripening on the tree', 'walnut-branch': 'Walnuts in green husks on a branch', 'cherry-branch': 'Dark red cherries on a branch', 'kiwi-cluster': 'A cluster of kiwi fruit on a branch',
       pears: 'Two ripe pears on a branch', 'hero-orchard': 'A high-density apple orchard with mountains behind',
     } as Record<string, string>)[id]!),
+    tag: ({ 'orchard-bloom': 'orchard', 'orchard-rows': 'orchard', 'nursery-plants': 'nursery', 'trellis-system': 'equipment', 'saplings-grow-bags': 'nursery', 'field-demonstration': 'training', 'pruning-training': 'training', 'drip-sapling': 'equipment', 'weed-mats': 'equipment', 'apples-on-tree': 'fruit', 'walnut-branch': 'fruit', 'cherry-branch': 'fruit', 'kiwi-cluster': 'fruit', pears: 'fruit', 'hero-orchard': 'orchard' } as const)[id],
   })),
 };

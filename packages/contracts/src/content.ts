@@ -59,7 +59,7 @@ export const Site = z.object({
 export type Site = z.infer<typeof Site>;
 
 export const SectionKey = z.enum([
-  'hero', 'stats', 'featured', 'why', 'journey', 'seasonal', 'training', 'visit', 'social', 'cta',
+  'hero', 'stats', 'featured', 'fruit', 'why', 'journey', 'packages', 'seasonal', 'mosaic', 'training', 'visit', 'social', 'cta',
 ]);
 export type SectionKey = z.infer<typeof SectionKey>;
 
@@ -76,6 +76,8 @@ export const Home = z.object({
   why: z.array(z.object({ title: text(60), body: text(240) })).max(6),
   journey: z.array(z.object({ title: text(60), body: text(280), image: ImageRef })).min(2).max(8),
   seasonal: z.object({ title: text(80), lead: text(240), productIds: z.array(slug).max(8) }),
+  fruit: z.object({ title: text(80), lead: text(200), items: z.array(z.object({ name: text(40), href: text(120), image: ImageRef.optional() })).max(12) }),
+  mosaic: z.object({ title: text(80), lead: text(200), items: z.array(z.object({ label: text(40), href: text(120), image: ImageRef })).max(8) }),
   training: z.object({ eyebrow: text(40), title: text(100), lead: text(300), image: ImageRef, points: z.array(text(80)).max(5), cta: z.object({ label: text(40), href: text(120) }) }),
   cta: z.object({ title: text(100), lead: text(200) }),
   sections: z.array(HomeSection).min(1),
@@ -83,8 +85,10 @@ export const Home = z.object({
 export type Home = z.infer<typeof Home>;
 
 export const Service = z.object({ id: slug, title: text(60).min(1), summary: text(240), points: z.array(text(100)).max(8), image: ImageRef });
+export const Package = z.object({ id: slug, title: text(50).min(1), tag: text(30), summary: text(200), points: z.array(text(80)).max(8), featured: z.boolean() });
 export const Faq = z.object({ id: slug, q: text(160), a: text(800) });
-export const GalleryItem = z.object({ image: ImageRef });
+export const GALLERY_TAGS = ['orchard', 'nursery', 'fruit', 'training', 'equipment'] as const;
+export const GalleryItem = z.object({ image: ImageRef, tag: z.enum(GALLERY_TAGS) });
 export const About = z.object({
   title: text(120), lead: text(300), body: z.array(text(900)).max(8), image: ImageRef,
   values: z.array(z.object({ title: text(60), body: text(240) })).max(6),
@@ -94,6 +98,7 @@ export const ContentShape = z.object({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   site: Site, home: Home, about: About,
   services: z.array(Service).max(8),
+  packages: z.array(Package).max(6),
   categories: z.array(Category).max(24),
   products: z.array(Product).max(400),
   faq: z.array(Faq).max(40),
