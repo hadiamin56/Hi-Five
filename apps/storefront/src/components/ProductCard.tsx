@@ -11,12 +11,12 @@ export function ProductCard({ p, site, index = 0, sizes = '(max-width: 860px) 50
   const ask = priceLabel(site, p) === 'Ask on WhatsApp';
   return (
     <article className="group relative flex flex-col" {...(reveal ? { 'data-reveal': '' } : {})} style={{ ['--reveal-delay' as string]: `${(index % 4) * 60}ms` }} {...edit(`products.${p.id}`, 'product')}>
-      <div className="photo aspect-[4/5]">
-        <Picture image={p.image} sizes={sizes} maxWidth={800} className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
+      <div className="photo aspect-square">
+        <Picture image={p.image} sizes={sizes} className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
         <span className="chip !left-3 !top-3 !bottom-auto" data-avail={p.availability}>{AVAIL[p.availability]}</span>
       </div>
       <div className="flex flex-1 flex-col gap-1 px-1 pt-3">
-        <h3 className="font-display text-[1.05rem] leading-tight md:text-xl">
+        <h3 className="font-display text-base leading-snug md:text-lg">
           <a href={`/product/${p.id}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-offset-2">{p.name}</a>
         </h3>
         <p className={ask ? 'text-sm text-ink-soft' : 'text-[15px] font-semibold text-primary'}>{priceLabel(site, p)}</p>

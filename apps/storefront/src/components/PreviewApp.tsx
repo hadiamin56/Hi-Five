@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Journey from './Journey';
 import { ProductCard } from './ProductCard';
 import { PreviewCtx } from './preview';
-import { Announcement, Cta, Featured, Hero, Seasonal, Social, Stats, VisitText, Why } from './sections';
+import { Announcement, Cta, Featured, Hero, Seasonal, Social, Stats, Training, VisitText, Why } from './sections';
 
 type Msg =
   | { type: 'content'; content: unknown; page: 'home' | 'shop'; selected?: string | null }
@@ -62,7 +62,7 @@ export default function PreviewApp({ adminOrigin }: { adminOrigin: string }) {
   useEffect(() => { document.querySelectorAll('[data-reveal]').forEach((n) => n.classList.add('is-in')); });
 
   const sections = useMemo(() => content.home.sections.filter((s) => s.visible).map((s) => s.key), [content]);
-  const map = { hero: Hero, stats: Stats, featured: Featured, why: Why, seasonal: Seasonal, social: Social, cta: Cta } as const;
+  const map = { hero: Hero, stats: Stats, featured: Featured, why: Why, seasonal: Seasonal, training: Training, social: Social, cta: Cta } as const;
   return (
     <PreviewCtx.Provider value>
       {invalid && <div role="alert" className="sticky top-0 z-50 bg-accent px-4 py-2 text-center text-sm font-semibold text-paper">Draft has a validation problem: {invalid}</div>}

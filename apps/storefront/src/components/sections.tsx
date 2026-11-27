@@ -23,25 +23,28 @@ export function Announcement({ c }: P) {
 export function Hero({ c }: P) {
   const edit = useEdit(); const h = c.home.hero;
   return (
-    <section className="leaf-bg relative" aria-labelledby="hero-title" {...edit('home.sections.hero', 'section')}>
-      <div className="wrap grid items-center gap-8 pb-10 pt-8 md:grid-cols-12 md:gap-12 md:pb-20 md:pt-14">
+    <section className="relative" aria-labelledby="hero-title" {...edit('home.sections.hero', 'section')}>
+      <div className="wrap grid items-center gap-10 pb-12 pt-8 md:grid-cols-12 md:gap-12 md:pb-20 md:pt-14">
         <div className="md:col-span-5">
           <p className="eyebrow" data-reveal {...edit('home.hero.eyebrow')}>{h.eyebrow}</p>
           <h1 id="hero-title" className="h1 mt-4" data-reveal style={{ ['--reveal-delay' as string]: '60ms' }} {...edit('home.hero.title')}>{h.title}</h1>
           <p className="lead mt-5" data-reveal style={{ ['--reveal-delay' as string]: '120ms' }} {...edit('home.hero.lead')}>{h.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3" data-reveal style={{ ['--reveal-delay' as string]: '180ms' }}>
+          <div className="mt-7 flex flex-wrap gap-3" data-reveal style={{ ['--reveal-delay' as string]: '180ms' }}>
             <a href={h.primaryCta.href} className={`${btn} bg-primary text-paper hover:bg-primary-deep`} {...edit('home.hero.primaryCta', 'button')}>{h.primaryCta.label}</a>
             <a href={h.secondaryCta.href} className={`${btn} border-[1.5px] border-primary/70 text-primary hover:bg-primary hover:text-paper`} {...edit('home.hero.secondaryCta', 'button')}>{h.secondaryCta.label}</a>
           </div>
+          <ul className="mt-6 flex flex-wrap gap-2" role="list" aria-label="Highlights">{h.chips.map((t) => <li key={t} className="chip chip-outline">{t}</li>)}</ul>
         </div>
-        <div className="md:col-span-7">
+        <div className="relative md:col-span-7">
           <div className="photo aspect-[16/10]" {...edit('home.hero.image', 'image')}>
-            <Picture image={h.image} priority sizes="(max-width: 860px) 100vw, 58vw" />
+            <Picture image={h.image} priority sizes="(max-width: 860px) 100vw, 640px" />
             {h.image.caption && <span className="chip">{h.image.caption}</span>}
-            <div className="absolute right-3 top-3 hidden flex-col items-end gap-2 sm:flex">
-              {h.chips.map((t) => <span key={t} className="chip">{t}</span>)}
-            </div>
           </div>
+          {h.inset && (
+            <div className="photo absolute -bottom-6 right-3 hidden aspect-[4/3] w-[34%] border-[5px] border-cream sm:block md:-right-3" {...edit('home.hero.inset', 'image')}>
+              <Picture image={h.inset} priority sizes="220px" />
+            </div>
+          )}
         </div>
       </div>
     </section>
@@ -56,7 +59,7 @@ export function Stats({ c }: P) {
         {c.home.stats.map((s, i) => (
           <div key={i} className="flex flex-col px-2 md:border-l md:border-paper/20 md:pl-8 md:first:border-0 md:first:pl-0" data-reveal style={{ ['--reveal-delay' as string]: `${i * 70}ms` }}>
             <dt className="order-2 text-[13px] text-paper/75">{s.label}</dt>
-            <dd className="order-1 font-display text-4xl md:text-5xl" {...edit(`home.stats.${i}.value`)}>{s.value}</dd>
+            <dd className="order-1 font-display text-3xl md:text-4xl" {...edit(`home.stats.${i}.value`)}>{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -77,10 +80,10 @@ export function Featured({ c }: P) {
           {c.categories.map((cat, i) => (
             <li key={cat.id} className="w-[68vw] max-w-[300px] md:w-auto md:max-w-none" data-reveal style={{ ['--reveal-delay' as string]: `${i * 70}ms` }} {...edit(`categories.${cat.id}`, 'product')}>
               <a href={`/category/${cat.id}`} className="group block">
-                <div className="photo aspect-[4/5]">
-                  <Picture image={cat.image} sizes="(max-width: 860px) 68vw, 20vw" maxWidth={800} className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]" />
+                <div className="photo aspect-[5/6]">
+                  <Picture image={cat.image} sizes="(max-width: 860px) 68vw, 20vw" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.04]" />
                 </div>
-                <h3 className="mt-3 font-display text-xl">{cat.name}</h3>
+                <h3 className="mt-3 font-display text-lg">{cat.name}</h3>
                 <p className="mt-1 text-sm text-ink-soft">{cat.blurb}</p>
               </a>
             </li>
@@ -101,7 +104,7 @@ export function Why({ c }: P) {
           {c.home.why.map((w, i) => (
             <li key={i} className="border-t border-line pt-5" data-reveal style={{ ['--reveal-delay' as string]: `${i * 70}ms` }}>
               <span className="font-display text-sm text-accent">0{i + 1}</span>
-              <h3 className="mt-2 text-2xl" {...edit(`home.why.${i}.title`)}>{w.title}</h3>
+              <h3 className="mt-2 text-xl" {...edit(`home.why.${i}.title`)}>{w.title}</h3>
               <p className="mt-2 text-ink-soft" {...edit(`home.why.${i}.body`)}>{w.body}</p>
             </li>
           ))}
@@ -123,6 +126,24 @@ export function Seasonal({ c }: P) {
         <p className="lead mt-4" {...edit('home.seasonal.lead')}>{s.lead}</p>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-6">
           {items.map((p, i) => <ProductCard key={p.id} p={p} site={c.site} index={i} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Training({ c }: P) {
+  const edit = useEdit(); const t = c.home.training;
+  return (
+    <section className="section bg-primary-soft/60" aria-labelledby="training-h" {...edit('home.sections.training', 'section')}>
+      <div className="wrap grid items-center gap-8 md:grid-cols-12 md:gap-14">
+        <div className="photo aspect-[16/10] md:col-span-6" data-reveal {...edit('home.training.image', 'image')}><Picture image={t.image} sizes="(max-width: 860px) 100vw, 560px" /></div>
+        <div className="md:col-span-6">
+          <p className="eyebrow" {...edit('home.training.eyebrow')}>{t.eyebrow}</p>
+          <h2 id="training-h" className="h2 mt-3" {...edit('home.training.title')}>{t.title}</h2>
+          <p className="lead mt-4" {...edit('home.training.lead')}>{t.lead}</p>
+          <ul className="mt-5 grid gap-2" role="list">{t.points.map((p, i) => <li key={i} className="flex items-start gap-3"><span aria-hidden className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-primary text-[11px] text-paper">✓</span><span {...edit(`home.training.points.${i}`)}>{p}</span></li>)}</ul>
+          <a href={t.cta.href} className={`${btn} mt-7 bg-primary text-paper hover:bg-primary-deep`} {...edit('home.training.cta', 'button')}>{t.cta.label}</a>
         </div>
       </div>
     </section>
@@ -158,7 +179,7 @@ export function Social({ c }: P) {
         <ul className="mt-8 grid gap-4 md:grid-cols-3" role="list">
           {links.map((l) => (
             <li key={l.label}><a href={l.href} target="_blank" rel="noopener" data-track={`social_${l.label.toLowerCase()}`} className="card group flex min-h-24 items-center justify-between p-6 transition-transform duration-[var(--duration-base)] hover:-translate-y-0.5">
-              <span><span className="block font-display text-2xl">{l.label}</span><span className="text-sm text-ink-soft">{l.note}</span></span>
+              <span><span className="block font-display text-xl">{l.label}</span><span className="text-sm text-ink-soft">{l.note}</span></span>
               <span aria-hidden className="grid size-11 place-items-center rounded-full bg-primary text-paper transition-transform group-hover:translate-x-1">→</span>
             </a></li>
           ))}

@@ -21,7 +21,7 @@ export default function Login() {
       <form onSubmit={submit} className="card w-full max-w-sm p-6" aria-busy={busy}>
         <div className="flex items-center gap-2"><Mark /><h1 className="text-xl">Hi-Five Admin</h1></div>
         <p className="mt-1 text-ink-soft">Sign in to manage the website.</p>
-        <div role="alert" className="min-h-6 pt-3 text-sm font-semibold text-accent-deep">{err}</div><div role="status" className="text-sm text-primary">{info}</div>
+        <div role="alert" className="min-h-6 pt-3 text-sm font-semibold text-danger">{err}</div><div role="status" className="text-sm text-primary">{info}</div>
         <div className="grid gap-3">
           <Field label="Email">{(a) => <input {...a} type="email" className="inp" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} />}</Field>
           <Field label="Password">{(a) => <input {...a} type="password" className="inp" autoComplete="current-password" required value={pw} onChange={(e) => setPw(e.target.value)} />}</Field>

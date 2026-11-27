@@ -61,11 +61,11 @@ export default function Editor() {
       </div>
 
       {save === 'conflict' && (
-        <div role="alert" className="card flex flex-wrap items-center gap-3 border-accent p-4"><p className="flex-1 font-semibold text-accent-deep">Someone else saved a newer draft. Your changes have not been saved.</p>
+        <div role="alert" className="card flex flex-wrap items-center gap-3 border-danger p-4"><p className="flex-1 font-semibold text-danger">Someone else saved a newer draft. Your changes have not been saved.</p>
           <button className="btn" onClick={() => sync.reload().then(() => toast.ok('Loaded the latest draft'))}>Discard mine, load latest</button>
           <button className="btn btn-primary" onClick={() => overwriteWithMine(qc).then((ok) => ok && toast.ok('Your version replaced the draft'))}>Keep mine</button></div>
       )}
-      {save === 'error' && saveError && <p role="alert" className="card border-accent p-3 text-accent-deep">{saveError}</p>}
+      {save === 'error' && saveError && <p role="alert" className="card border-danger p-3 text-danger">{saveError}</p>}
 
       <div className="grid gap-3 lg:grid-cols-[1fr_380px]">
         <div className="card overflow-hidden bg-[#e7e3d3] p-2 md:p-4"><div className="mx-auto overflow-hidden rounded-xl border border-line bg-white shadow-sm transition-[width] duration-300" style={{ width: WIDTH[viewport], maxWidth: '100%' }}>
@@ -140,7 +140,7 @@ function Design({ draft }: { draft: DraftContent }) {
           <div className="flex items-center gap-2"><input id={`c-${k}`} type="color" value={t[k]} onChange={(e) => edit(['site', 'theme', k], e.target.value, `theme.${k}`)} className="size-11 cursor-pointer rounded-lg border border-line bg-white p-1" aria-label={`${label} colour`} />
             <input className="inp font-mono" aria-label={`${label} hex`} value={t[k]} maxLength={7} onChange={(e) => /^#[0-9a-fA-F]{0,6}$/.test(e.target.value) && e.target.value.length === 7 && edit(['site', 'theme', k], e.target.value, `theme.${k}`)} />
             <button className="btn !min-h-9" onClick={() => edit(['site', 'theme', k], d[k])}>Reset</button></div>
-          {checks.map(([other, lbl, min]) => { const r = contrast(t[k], other); return <p key={other} className={`mt-1 text-xs font-semibold ${r >= min ? 'text-primary' : 'text-accent-deep'}`}>{r >= min ? '✓' : '✕'} {r.toFixed(1)}:1 {lbl} (needs {min}:1)</p>; })}</div>
+          {checks.map(([other, lbl, min]) => { const r = contrast(t[k], other); return <p key={other} className={`mt-1 text-xs font-semibold ${r >= min ? 'text-primary' : 'text-danger'}`}>{r >= min ? '✓' : '✕'} {r.toFixed(1)}:1 {lbl} (needs {min}:1)</p>; })}</div>
       ))}
     </div>
   );
@@ -150,7 +150,7 @@ function ProductPanel({ id, fallback }: { id: string; fallback?: Content['produc
   const qc = useQueryClient(); const row = useQuery({ queryKey: ['product', id], queryFn: () => api<ProductRow>(`/v1/admin/products/${id}`) });
   const [form, setForm] = useState<ProductRow | null>(null); useEffect(() => { if (row.data) setForm(row.data); }, [row.data]);
   const save = useAct(async (f: ProductRow) => api<ProductRow>(`/v1/admin/products/${id}`, { method: 'PUT', body: { rev: f.rev, product: Object.fromEntries(Object.entries(f).filter(([k]) => !['rev', 'updatedAt'].includes(k))) } }), [qk.draft, ['product', id], ['products']], () => toast.ok('Product saved to draft'));
-  if (row.isPending) return <p className="p-2"><Spinner /> {fallback?.name}</p>; if (!form) return <p role="alert" className="p-2 text-accent-deep">{errText(row.error)}</p>;
+  if (row.isPending) return <p className="p-2"><Spinner /> {fallback?.name}</p>; if (!form) return <p role="alert" className="p-2 text-danger">{errText(row.error)}</p>;
   const valid = Product.safeParse(Object.fromEntries(Object.entries(form).filter(([k]) => !['rev', 'updatedAt'].includes(k)))); const iss = valid.success ? {} : Object.fromEntries(valid.error.issues.map((i) => [i.path.join('.'), i.message]));
   return (
     <div className="grid gap-3"><h2 className="text-base">{form.name}</h2>
@@ -168,8 +168,8 @@ function PublishDialog({ open, onClose, nIssues, issues }: { open: boolean; onCl
     <Sheet open={open} onOpenChange={(o) => !o && onClose()} title="Publish to the live website" side="center">
       {res ? <div className="mt-3"><p role="status" className="font-semibold text-primary">✓ {res.reused ? 'Already published as' : 'Published as'} version {res.version}.</p><p className="mt-1 text-ink-soft">The public site refreshes automatically in a minute or two. Check progress on the Dashboard. You can roll back any time under History.</p><div className="mt-4 text-right"><button className="btn" onClick={onClose}>Close</button></div></div> : (
         <div className="mt-3"><p className="text-ink-soft">This replaces the live site with your current draft in one atomic step. Visitors never see a half-updated site.</p>
-          {nIssues > 0 && <ul role="alert" className="mt-3 list-disc rounded-xl bg-[#f9e3dd] p-3 pl-6 text-sm">{Object.entries(issues).slice(0, 6).map(([k, v]) => <li key={k}><b>{k}</b>: {v}</li>)}</ul>}
-          {err && <div role="alert" className="mt-3 rounded-xl bg-[#f9e3dd] p-3 text-sm"><b>{err.message}</b>{err.details?.slice(0, 6).map((d) => <p key={d.path}>{d.path}: {d.message}</p>)}</div>}
+          {nIssues > 0 && <ul role="alert" className="mt-3 list-disc rounded-xl bg-danger-soft p-3 pl-6 text-sm">{Object.entries(issues).slice(0, 6).map(([k, v]) => <li key={k}><b>{k}</b>: {v}</li>)}</ul>}
+          {err && <div role="alert" className="mt-3 rounded-xl bg-danger-soft p-3 text-sm"><b>{err.message}</b>{err.details?.slice(0, 6).map((d) => <p key={d.path}>{d.path}: {d.message}</p>)}</div>}
           <div className="mt-5 flex justify-end gap-2"><button className="btn" onClick={onClose}>Cancel</button><button className="btn btn-primary" disabled={nIssues > 0 || pub.isPending} onClick={() => pub.mutate(undefined, { onError: (e) => setErr({ message: errText(e), details: e instanceof ApiError ? (e.details as never) : undefined }) })}>{pub.isPending ? 'Publishing…' : 'Publish now'}</button></div></div>)}
     </Sheet>
   );

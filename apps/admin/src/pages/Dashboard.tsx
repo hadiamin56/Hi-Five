@@ -21,7 +21,7 @@ export default function Dashboard() {
       <section className="card p-5" aria-labelledby="pub-h"><h2 id="pub-h" className="text-lg">Publishing health</h2>
         {pending.length === 0 && dead.length === 0 && <p className="mt-2 text-primary">✓ All publishing events delivered. The public site is up to date.</p>}
         {pending.map((e) => <p key={e.id} className="mt-2 flex items-center gap-2"><Spinner /> {e.type} is {e.status}{e.attempts ? ` (attempt ${e.attempts})` : ''}{e.lastError ? <span className="chip chip-warn">{e.lastError}</span> : null}</p>)}
-        {dead.map((e) => <div key={e.id} role="alert" className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-[#f9e3dd] p-3"><span className="font-semibold">{e.type} failed after retries: {e.lastError}</span><button className="btn" onClick={() => requeue.mutate(e.id, { onError: (x) => toast.err(errText(x)) })}>Retry now</button></div>)}
+        {dead.map((e) => <div key={e.id} role="alert" className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-danger-soft p-3"><span className="font-semibold">{e.type} failed after retries: {e.lastError}</span><button className="btn" onClick={() => requeue.mutate(e.id, { onError: (x) => toast.err(errText(x)) })}>Retry now</button></div>)}
         <p className="mt-3 text-sm text-ink-soft">Your content is live as soon as you publish. The storefront then rebuilds automatically (usually under two minutes).</p>
       </section>
     </div>

@@ -6,6 +6,7 @@ import { SchemaForm } from '../components/SchemaForm';
 import { Confirm, Empty, Spinner, toast, useDebounced } from '../components/ui';
 import { api, ApiError } from '../lib/api';
 import { errText, useAct, useProducts, type ProductRow } from '../lib/queries';
+import { thumb } from '../lib/images';
 
 const CATS = defaultContent.categories;
 const AV = { 'in-season': 'Available', 'pre-booking': 'Pre-booking', 'out-of-stock': 'Out of stock' } as const;
@@ -38,7 +39,7 @@ export default function Products() {
         <div className="card overflow-hidden"><table className="w-full text-left"><thead className="hidden bg-[#f7f4ea] text-[13px] text-ink-soft md:table-header-group"><tr><th className="w-12 p-3"><input type="checkbox" className="size-5" aria-label="Select all" checked={all} onChange={() => setSel(all ? new Set() : new Set(rows.map((r) => r.id)))} /></th><th>Product</th><th>Category</th><th>Price</th><th>Status</th><th className="p-3 text-right">Actions</th></tr></thead>
           <tbody className="divide-y divide-line">{rows.map((p) => (
             <tr key={p.id} className="grid grid-cols-[44px_1fr] items-center gap-x-2 p-3 md:table-row md:p-0"><td className="md:p-3"><input type="checkbox" className="size-5" aria-label={`Select ${p.name}`} checked={sel.has(p.id)} onChange={() => toggle(p.id)} /></td>
-              <td className="py-2"><div className="flex items-center gap-3"><img src={`/media/${p.image.id}-320.jpg`} alt="" width="44" height="55" className="h-14 w-11 rounded-md bg-primary-soft object-cover" loading="lazy" /><div><button className="text-left font-semibold underline-offset-2 hover:underline" onClick={() => setEdit(p)}>{p.name}</button><p className="text-xs text-ink-soft md:hidden">{price(p)} · {AV[p.availability]}</p></div></div></td>
+              <td className="py-2"><div className="flex items-center gap-3"><img src={thumb(p.image.id, p.image.width, 96)} alt="" width="44" height="55" className="h-14 w-11 rounded-md bg-primary-soft object-cover" loading="lazy" /><div><button className="text-left font-semibold underline-offset-2 hover:underline" onClick={() => setEdit(p)}>{p.name}</button><p className="text-xs text-ink-soft md:hidden">{price(p)} · {AV[p.availability]}</p></div></div></td>
               <td className="hidden text-ink-soft md:table-cell">{CATS.find((c) => c.id === p.categoryId)?.name ?? p.categoryId}</td><td className="hidden md:table-cell">{price(p)}</td>
               <td className="col-span-2 py-1 md:table-cell"><span className={`chip ${p.status === 'active' ? '' : p.status === 'hidden' ? 'chip-gray' : 'chip-warn'}`}>{p.status === 'active' ? 'Live' : p.status}</span></td>
               <td className="col-span-2 flex flex-wrap justify-end gap-1 md:table-cell md:p-3 md:text-right">

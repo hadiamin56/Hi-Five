@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { loadContent } from '../lib/content';
-import { Hero, Stats, Featured, Why, Seasonal, VisitText, Social, Cta } from '../components/sections';
+import { Hero, Stats, Featured, Why, Seasonal, Training, VisitText, Social, Cta } from '../components/sections';
 import Journey from '../components/Journey';
 import MapView from '../components/MapView';
 const c = await loadContent();
@@ -17,6 +17,7 @@ const a = c.site.address;
       case 'why': return <Why c={c} />;
       case 'journey': return <Journey client:visible c={c} />;
       case 'seasonal': return <Seasonal c={c} />;
+      case 'training': return <Training c={c} />;
       case 'visit': return (
         <section class="section" aria-label="Visit us"><div class="wrap grid gap-10 md:grid-cols-2 md:items-stretch">
           <VisitText c={c} /><MapView client:visible lat={a.lat} lng={a.lng} label={c.site.name} />

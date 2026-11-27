@@ -52,7 +52,7 @@ const tmp = join(dist, 'sw.src.js');
 await build({ entryPoints: [new URL('../src/sw.ts', import.meta.url).pathname], bundle: true, minify: true, format: 'iife', target: 'es2020', outfile: tmp, define: { 'process.env.NODE_ENV': '"production"' } });
 const { count, size } = await injectManifest({
   swSrc: tmp, swDest: join(dist, 'sw.js'), globDirectory: dist,
-  globPatterns: ['_astro/**/*.{js,css}', 'fonts/*.woff2', 'offline.html', 'manifest.webmanifest', 'favicon.svg'], globIgnores: ['**/*.map'],
+  globPatterns: ['_astro/**/*.{js,css}', 'fonts/*.woff2', 'offline.html', 'manifest.webmanifest', 'favicon-32.png'], globIgnores: ['**/*.map'],
   manifestTransforms: [async (m) => ({ manifest: m.map((e) => (e.url === 'offline.html' ? { ...e, url: '/offline' } : e)), warnings: [] })],
 });
 await (await import('node:fs/promises')).rm(tmp);

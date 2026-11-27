@@ -54,11 +54,11 @@ export default function ContactForm({ productId: pid, productName }: { productId
   if (status === 'success') return (
     <div role="status" className="card p-8"><p className="font-display text-3xl">Thank you. We have your enquiry.</p><p className="mt-3 text-ink-soft">The nursery will reply on the number you gave. For anything urgent, call us directly.</p></div>
   );
-  const field = 'mt-1.5 min-h-12 w-full rounded-2xl border-[1.5px] border-line bg-paper px-4 text-base focus:border-primary focus:outline-none aria-[invalid=true]:border-accent';
-  const err = (k: string) => errors[k] && <p id={`${id}-${k}-e`} className="mt-1 text-sm text-accent">{errors[k]}</p>;
+  const field = 'mt-1.5 min-h-12 w-full rounded-2xl border-[1.5px] border-line bg-paper px-4 text-base focus:border-primary focus:outline-none aria-[invalid=true]:border-danger';
+  const err = (k: string) => errors[k] && <p id={`${id}-${k}-e`} className="mt-1 text-sm text-danger">{errors[k]}</p>;
   return (
     <form onSubmit={submit} onFocusCapture={loadTurnstile} noValidate className="grid gap-5" aria-busy={status === 'loading'}>
-      <div ref={summary} tabIndex={-1} role="alert" className="outline-none">{Object.keys(errors).length > 0 && <p className="rounded-2xl bg-accent/10 p-3 text-sm font-semibold text-accent-deep">Please fix the highlighted fields.</p>}{status === 'error' && <p className="rounded-2xl bg-accent/10 p-3 text-sm font-semibold text-accent-deep">{serverMsg}</p>}</div>
+      <div ref={summary} tabIndex={-1} role="alert" className="outline-none">{Object.keys(errors).length > 0 && <p className="rounded-2xl bg-danger-soft p-3 text-sm font-semibold text-danger">Please fix the highlighted fields.</p>}{status === 'error' && <p className="rounded-2xl bg-danger-soft p-3 text-sm font-semibold text-danger">{serverMsg}</p>}</div>
       <div className="grid gap-5 md:grid-cols-2">
         <label className="block text-sm font-semibold">Your name<input name="name" autoComplete="name" required aria-invalid={!!errors.name} aria-describedby={`${id}-name-e`} className={field} />{err('name')}</label>
         <label className="block text-sm font-semibold">Phone / WhatsApp<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={!!errors.phone} aria-describedby={`${id}-phone-e`} className={field} />{err('phone')}</label>

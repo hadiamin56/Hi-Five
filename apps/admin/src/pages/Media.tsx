@@ -5,6 +5,7 @@ import { Confirm, Empty, Spinner, toast, useDebounced } from '../components/ui';
 import { api } from '../lib/api';
 import { errText, qk, useAct, useMedia } from '../lib/queries';
 import { uploadPhoto } from '../lib/upload';
+import { thumb } from '../lib/images';
 import { useQueryClient } from '@tanstack/react-query';
 
 export default function Media() {
@@ -21,7 +22,7 @@ export default function Media() {
       {m.isPending ? <Spinner /> : !items.length ? <Empty>No photos yet. Upload your first one.</Empty> : (
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="list">{items.map((a) => (
           <li key={a.id}><button className="card block w-full overflow-hidden text-left transition-shadow hover:shadow-md" onClick={() => setOpen(a)}>
-            <div className="aspect-[4/3] bg-primary-soft">{a.status === 'ready' ? <img src={`/media/${a.id}-480.webp`} alt="" loading="lazy" className="size-full object-cover" /> : <div className="grid size-full place-items-center"><Spinner /></div>}</div>
+            <div className="aspect-[4/3] bg-primary-soft">{a.status === 'ready' ? <img src={thumb(a.id, a.width ?? 480, 480, 'webp')} alt="" loading="lazy" className="size-full object-cover" /> : <div className="grid size-full place-items-center"><Spinner /></div>}</div>
             <div className="p-2"><p className="truncate text-sm font-semibold">{a.filename}</p><span className={`chip ${a.status === 'ready' ? '' : a.status === 'failed' ? 'chip-warn' : 'chip-gray'}`}>{a.status}</span>{!a.alt && <span className="chip chip-warn ml-1">no alt</span>}</div></button></li>))}</ul>)}
       {m.hasNextPage && <button className="btn justify-self-center" onClick={() => m.fetchNextPage()}>Load more</button>}
       <Details a={open} onClose={() => setOpen(null)} onSave={(v) => patch.mutate(v)} onDelete={(a) => setDel(a)} />
@@ -34,7 +35,7 @@ function Details({ a, onClose, onSave, onDelete }: { a: MediaAsset | null; onClo
   if (a && a.id !== k) { setK(a.id); setAlt(a.alt); setCap(a.caption); }
   return (
     <Sheet open={!!a} onOpenChange={(o) => !o && onClose()} title={a?.filename ?? 'Photo'} side="center">
-      {a && <div className="mt-3 grid gap-3">{a.status === 'ready' && <img src={`/media/${a.id}-800.webp`} alt="" className="max-h-72 w-full rounded-xl object-contain bg-primary-soft" />}
+      {a && <div className="mt-3 grid gap-3">{a.status === 'ready' && <img src={thumb(a.id, a.width ?? 800, 800, 'webp')} alt="" className="max-h-72 w-full rounded-xl object-contain bg-primary-soft" />}
         <p className="text-sm text-ink-soft">{a.width}×{a.height} · {(a.bytes / 1024 / 1024).toFixed(1)} MB · id {a.id}</p>
         <label className="text-[13px] font-semibold text-ink-soft">Alt text<textarea className="inp mt-1" maxLength={240} value={alt} onChange={(e) => setAlt(e.target.value)} placeholder="Describe the photo for screen readers and search" /></label>
         <label className="text-[13px] font-semibold text-ink-soft">Caption chip<input className="inp mt-1" maxLength={120} value={cap} onChange={(e) => setCap(e.target.value)} /></label>

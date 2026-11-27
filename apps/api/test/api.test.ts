@@ -176,8 +176,8 @@ describe('media', () => {
   it('refuses to delete media referenced by content; deletes when unused', async () => {
     const s = await setup(); const b = pngBytes(1200, 900); const t = await ticketFor(s, b.length); await put(s, t, b);
     expect((await s.req('DELETE', `/v1/admin/media/${t.id}`, { as: 'owner' })).status).toBe(200);
-    await s.store.set('media/walnut-chandler', { id: 'walnut-chandler', contentType: 'image/jpeg', status: 'ready' });
-    const r = await s.req('DELETE', '/v1/admin/media/walnut-chandler', { as: 'owner' }); expect(r.status).toBe(409);
+    await s.store.set('media/hero-orchard', { id: 'hero-orchard', contentType: 'image/jpeg', status: 'ready' });
+    const r = await s.req('DELETE', '/v1/admin/media/hero-orchard', { as: 'owner' }); expect(r.status).toBe(409);
   });
   it('only the signed image-service callback can complete processing', async () => {
     const s = await setup(); const b = pngBytes(1200, 900); const t = await ticketFor(s, b.length); await put(s, t, b);

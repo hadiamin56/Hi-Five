@@ -3,7 +3,7 @@ import { Sheet } from '@hifive/ui';
 import { useRef, useState } from 'react';
 import { useMedia } from '../lib/queries';
 import { uploadPhoto } from '../lib/upload';
-import { collectImages } from '../lib/images';
+import { collectImages, thumb } from '../lib/images';
 import { toast, useDebounced } from './ui';
 import { useQueryClient } from '@tanstack/react-query';
 
@@ -22,14 +22,14 @@ export function MediaPicker({ open, onClose, onPick }: { open: boolean; onClose:
       </div>
       <h3 className="mt-4 text-sm text-ink-soft">Your library</h3>
       <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4" role="list">
-        {items.filter((m) => m.status === 'ready').map((m) => <Thumb key={m.id} id={m.id} alt={m.alt || m.filename} onClick={() => onPick({ id: m.id, width: m.width!, height: m.height!, alt: m.alt })} />)}
+        {items.filter((m) => m.status === 'ready').map((m) => <Thumb key={m.id} id={m.id} width={m.width!} alt={m.alt || m.filename} onClick={() => onPick({ id: m.id, width: m.width!, height: m.height!, alt: m.alt })} />)}
         {!items.length && <li className="col-span-full text-sm text-ink-soft">No uploads yet.</li>}
       </ul>
       <h3 className="mt-4 text-sm text-ink-soft">Built-in artwork</h3>
-      <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4" role="list">{builtin.map((m) => <Thumb key={m.id} id={m.id} alt={m.alt} onClick={() => onPick(m)} />)}</ul>
+      <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4" role="list">{builtin.map((m) => <Thumb key={m.id} id={m.id} width={m.width} alt={m.alt} onClick={() => onPick(m)} />)}</ul>
     </Sheet>
   );
 }
-const Thumb = ({ id, alt, onClick }: { id: string; alt: string; onClick: () => void }) => (
-  <li><button type="button" onClick={onClick} className="group block w-full overflow-hidden rounded-lg border border-line bg-primary-soft focus-visible:outline-2" aria-label={`Use ${alt}`}><img src={`/media/${id}-320.jpg`} alt="" loading="lazy" className="aspect-square w-full object-cover transition-transform group-hover:scale-105" /></button></li>
+const Thumb = ({ id, width, alt, onClick }: { id: string; width: number; alt: string; onClick: () => void }) => (
+  <li><button type="button" onClick={onClick} className="group block w-full overflow-hidden rounded-lg border border-line bg-primary-soft focus-visible:outline-2" aria-label={`Use ${alt}`}><img src={thumb(id, width)} alt="" loading="lazy" className="aspect-square w-full object-cover transition-transform group-hover:scale-105" /></button></li>
 );

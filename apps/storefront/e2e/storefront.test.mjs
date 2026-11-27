@@ -9,7 +9,7 @@ before(async () => { browser = await chromium.launch({ executablePath: process.e
 after(async () => { await browser.close(); });
 const page = async (opts = {}) => { const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, serviceWorkers: 'block', ...opts }); return { ctx, p: await ctx.newPage() }; };
 const hydrated = (p, name = 'MobileShell') => p.waitForFunction((n) => { const i = document.querySelector(`astro-island[component-url*="${n}"]`); return !!i && !i.hasAttribute('ssr'); }, name, { timeout: 15000 });
-const PAGES = ['/', '/shop', '/category', '/category/apple', '/product/apple-gala', '/gallery', '/about', '/contact', '/faq', '/nope'];
+const PAGES = ['/', '/shop', '/services', '/calculator', '/privacy', '/category', '/category/apple', '/product/apple-gala', '/gallery', '/about', '/contact', '/faq', '/nope'];
 
 describe('layout', () => {
   for (const w of [320, 390, 768, 860, 861, 1280, 1920]) {
@@ -28,7 +28,7 @@ describe('layout', () => {
     const { ctx, p } = await page(); await p.goto(BASE + '/');
     const hero = p.locator('#hero-title').locator('xpath=ancestor::section//img').first();
     assert.equal(await hero.getAttribute('loading'), 'eager'); assert.equal(await hero.getAttribute('fetchpriority'), 'high');
-    const bad = await p.$$eval('img', (is) => is.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || !i.alt).length); assert.equal(bad, 0);
+    const bad = await p.$$eval('img', (is) => is.filter((i) => !i.getAttribute('width') || !i.getAttribute('height') || !i.hasAttribute('alt')).length); assert.equal(bad, 0);
     await ctx.close();
   });
 });

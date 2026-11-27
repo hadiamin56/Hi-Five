@@ -12,7 +12,7 @@ export default function MapView({ lat, lng, label }: { lat: number; lng: number;
         if (dead || !el.current) return;
         map = L.map(el.current, { scrollWheelZoom: false, zoomControl: true }).setView([lat, lng], 14);
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
-        const icon = L.divIcon({ className: '', iconSize: [34, 42], iconAnchor: [17, 42], html: `<svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 2 27 2 16a15 15 0 0 1 30 0c0 11-15 25-15 25Z" fill="#B8322A" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>` });
+        const icon = L.divIcon({ className: '', iconSize: [34, 42], iconAnchor: [17, 42], html: `<svg width="34" height="42" viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 2 27 2 16a15 15 0 0 1 30 0c0 11-15 25-15 25Z" fill="#17542A" stroke="#fff" stroke-width="2"/><circle cx="17" cy="16" r="6" fill="#fff"/></svg>` });
         L.marker([lat, lng], { icon, title: label, alt: label, keyboard: true }).addTo(map).bindPopup(label);
       } catch { setErr(true); }
     })();

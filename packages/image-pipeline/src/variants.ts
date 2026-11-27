@@ -7,8 +7,20 @@ export type Width = (typeof WIDTHS)[number];
 
 export const variantPath = (id: string, w: number, ext: 'webp' | 'jpg') => `/media/${id}-${w}.${ext}`;
 
-export function srcset(id: string, ext: 'webp' | 'jpg', max = 1600): string {
-  return WIDTHS.filter((w) => w <= max).map((w) => `${variantPath(id, w, ext)} ${w}w`).join(', ');
+/**
+ * Variant widths for a photo of native width `native`: the standard ladder below it plus the native width itself.
+ * Never upscales, so the site can never reference a variant that was not generated.
+ */
+export function widthsFor(native: number, max = 1600): number[] {
+  const cap = Math.min(native, max);
+  return [...WIDTHS.filter((w) => w < cap), cap];
+}
+
+/** Smallest generated variant that is at least `target` px wide (or the largest available). For thumbnails. */
+export const pickWidth = (native: number, target: number): number => { const w = widthsFor(native); return w.find((x) => x >= target) ?? w.at(-1)!; };
+
+export function srcset(id: string, ext: 'webp' | 'jpg', native: number, max = 1600): string {
+  return widthsFor(native, max).map((w) => `${variantPath(id, w, ext)} ${w}w`).join(', ');
 }
 
 /** Magic-byte sniffing: authoritative file-type check independent of client MIME. */

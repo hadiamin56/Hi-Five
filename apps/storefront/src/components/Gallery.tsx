@@ -23,7 +23,7 @@ function Lightbox({ items, start }: { items: Item[]; start: number }) {
         <div className="flex h-full touch-pan-y">
           {items.map((g, n) => (
             <figure key={g.image.id} className="m-0 flex h-full min-w-0 flex-[0_0_100%] flex-col items-center justify-center gap-3 px-3 md:px-16" aria-roledescription="slide" aria-label={`${n + 1} of ${items.length}`}>
-              <div className="photo max-h-[75dvh] max-w-full"><Picture image={g.image} sizes="100vw" maxWidth={1600} className="max-h-[75dvh] w-auto max-w-full object-contain" /></div>
+              <div className="photo max-h-[75dvh] max-w-full"><Picture image={g.image} sizes="100vw" className="max-h-[75dvh] w-auto max-w-full object-contain" /></div>
               <figcaption className="text-center text-sm text-paper/85">{g.image.alt}</figcaption>
             </figure>
           ))}
@@ -45,7 +45,7 @@ export default function Gallery({ items }: { items: Item[] }) {
         {items.map((g, i) => (
           <li key={g.image.id} className="break-inside-avoid">
             <button type="button" onClick={() => setOpen(i)} aria-label={`Open photo: ${g.image.alt}`} className="photo group block w-full min-h-11 text-left">
-              <Picture image={g.image} sizes="(max-width: 860px) 50vw, 33vw" maxWidth={800} className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
+              <Picture image={g.image} sizes="(max-width: 860px) 50vw, 33vw" className="transition-transform duration-[var(--duration-slow)] ease-[var(--ease-out-soft)] group-hover:scale-[1.03]" />
             </button>
           </li>
         ))}

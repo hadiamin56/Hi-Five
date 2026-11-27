@@ -1,23 +1,23 @@
 ---
 import type { Content } from '@hifive/contracts';
 import { addressLine, mapsDirections, telHref } from '../lib/util';
-import { Mark } from './Logo';
 const { c } = Astro.props as { c: Content };
 const s = c.site;
 ---
 <footer class="bg-primary-deep text-paper/85">
   <div class="wrap grid gap-10 py-14 md:grid-cols-12">
     <div class="md:col-span-5">
-      <div class="flex items-center gap-3"><Mark size={44} tone="light" /><span class="font-display text-3xl text-paper">Hi-Five Agro Skills</span></div>
-      <p class="mt-4 max-w-sm text-sm">{s.tagline}.</p>
+      <a href="/" class="inline-block rounded-2xl bg-cream p-3" aria-label="Hi-Five Agro Skills home"><img src="/brand/logo-full.webp" alt="Hi-Five Agro Skills: Nursery, Orchard Consultancy, Sustainable Farming" width="196" height="124" loading="lazy" decoding="async" /></a>
+      <p class="mt-4 max-w-sm text-sm">High-density fruit plants and turnkey orchards from Sopore, Kashmir.</p>
+      <ul class="mt-3 flex gap-1" role="list">{s.social.facebook && <li><a class="inline-flex min-h-11 items-center rounded-full px-3 font-semibold hover:bg-paper/10" href={s.social.facebook} target="_blank" rel="noopener">Facebook</a></li>}{s.social.youtube && <li><a class="inline-flex min-h-11 items-center rounded-full px-3 font-semibold hover:bg-paper/10" href={s.social.youtube} target="_blank" rel="noopener">YouTube</a></li>}</ul>
     </div>
     <nav aria-label="Footer" class="md:col-span-3"><h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">Explore</h2>
-      <ul class="mt-3 grid gap-0.5">{[['/shop', 'Shop'], ['/category', 'Categories'], ['/gallery', 'Gallery'], ['/about', 'Our story'], ['/faq', 'FAQ'], ['/contact', 'Contact']].map(([h, l]) => <li><a class="inline-flex min-h-11 min-w-11 items-center hover:underline" href={h}>{l}</a></li>)}</ul></nav>
+      <ul class="mt-3 grid gap-0.5">{[['/shop', 'Shop'], ['/category', 'Categories'], ['/services', 'Services'], ['/calculator', 'Plant calculator'], ['/gallery', 'Gallery'], ['/about', 'Our story'], ['/faq', 'FAQ'], ['/contact', 'Contact']].map(([h, l]) => <li><a class="inline-flex min-h-11 min-w-11 items-center hover:underline" href={h}>{l}</a></li>)}</ul></nav>
     <div class="md:col-span-4"><h2 class="font-sans text-xs font-semibold uppercase tracking-[0.16em] text-paper/60">Visit & call</h2>
       <address class="mt-3 text-sm not-italic">{addressLine(s)}</address>
       <ul class="mt-2">{s.phones.map((p) => <li><a class="inline-flex min-h-11 items-center font-semibold hover:underline" href={telHref(p)}>{p}</a></li>)}</ul>
       <a class="inline-flex min-h-11 items-center font-semibold underline underline-offset-4" href={mapsDirections(s)} target="_blank" rel="noopener">Directions</a>
     </div>
   </div>
-  <div class="border-t border-paper/15"><div class="wrap flex flex-wrap justify-between gap-2 py-5 text-xs text-paper/60"><span>© {new Date().getFullYear()} {s.name}</span><span>Map data © OpenStreetMap contributors</span></div></div>
+  <div class="border-t border-paper/15"><div class="wrap flex flex-wrap items-center justify-between gap-2 py-3 text-xs text-paper/70"><span>© {new Date().getFullYear()} {s.name}</span><span><a class="inline-flex min-h-11 items-center hover:underline" href="/privacy">Privacy</a> · Map data © OpenStreetMap contributors</span></div></div>
 </footer>

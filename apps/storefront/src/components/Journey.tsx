@@ -68,7 +68,7 @@ export default function Journey({ c }: { c: Content }) {
   const autoplaying = playing && !reduced;
 
   return (
-    <section ref={root} className="section leaf-bg" aria-roledescription="carousel" aria-label="How we build your orchard" {...edit('home.sections.journey', 'section')}
+    <section ref={root} className="section" aria-roledescription="carousel" aria-label="How we build your orchard" {...edit('home.sections.journey', 'section')}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') holds.current.hover = true; }} onPointerLeave={() => { holds.current.hover = false; }}
       onFocus={() => { holds.current.focus = true; }} onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) holds.current.focus = false; }}>
       <div className="wrap">
@@ -87,7 +87,7 @@ export default function Journey({ c }: { c: Content }) {
               <button type="button" onClick={() => go(i)} aria-current={i === index ? 'step' : undefined}
                 className="group w-full min-h-11 py-2 text-left">
                 <span className="relative block h-[3px] overflow-hidden rounded-full bg-line">
-                  <span ref={(el) => { bars.current[i] = el; }} className="absolute inset-0 origin-left bg-accent" style={{ transform: `scaleX(${i < index || (!autoplaying && i === index) ? 1 : 0})`, transition: i === index ? 'none' : 'transform 300ms var(--ease-out-soft)' }} />
+                  <span ref={(el) => { bars.current[i] = el; }} className="absolute inset-0 origin-left bg-leaf" style={{ transform: `scaleX(${i < index || (!autoplaying && i === index) ? 1 : 0})`, transition: i === index ? 'none' : 'transform 300ms var(--ease-out-soft)' }} />
                 </span>
                 <span className={`mt-3 flex items-baseline gap-2 text-sm font-semibold transition-colors ${i === index ? 'text-primary' : 'text-ink-soft group-hover:text-primary'}`}>
                   <span className="font-display text-base text-accent">0{i + 1}</span>{s.title}
@@ -102,12 +102,12 @@ export default function Journey({ c }: { c: Content }) {
             {steps.map((s, i) => (
               <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${steps.length}`} className="min-w-0 flex-[0_0_100%] pr-4 md:pr-8">
                 <div className="grid items-center gap-6 md:grid-cols-12 md:gap-10">
-                  <div className="photo aspect-[16/10] md:col-span-7" {...edit(`home.journey.${i}.image`, 'image')}>
-                    <Picture image={s.image} sizes="(max-width: 860px) 92vw, 56vw" maxWidth={1200} />
+                  <div className="photo aspect-[16/10] md:col-span-5" {...edit(`home.journey.${i}.image`, 'image')}>
+                    <Picture image={s.image} sizes="(max-width: 860px) 92vw, 480px" />
                     <span className="chip">Step {i + 1}</span>
                   </div>
-                  <div className="md:col-span-5">
-                    <h3 className="text-3xl md:text-4xl" {...edit(`home.journey.${i}.title`)}>{s.title}</h3>
+                  <div className="md:col-span-7 md:pl-4">
+                    <h3 className="text-2xl md:text-3xl" {...edit(`home.journey.${i}.title`)}>{s.title}</h3>
                     <p className="lead mt-4" {...edit(`home.journey.${i}.body`)}>{s.body}</p>
                     <div className="mt-6 flex gap-2">
                       <button type="button" onClick={() => embla?.scrollPrev()} aria-label="Previous step" className="grid size-11 place-items-center rounded-full border-[1.5px] border-primary/60 text-primary hover:bg-primary hover:text-paper">←</button>

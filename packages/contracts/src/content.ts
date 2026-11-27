@@ -59,7 +59,7 @@ export const Site = z.object({
 export type Site = z.infer<typeof Site>;
 
 export const SectionKey = z.enum([
-  'hero', 'stats', 'featured', 'why', 'journey', 'seasonal', 'visit', 'social', 'cta',
+  'hero', 'stats', 'featured', 'why', 'journey', 'seasonal', 'training', 'visit', 'social', 'cta',
 ]);
 export type SectionKey = z.infer<typeof SectionKey>;
 
@@ -67,7 +67,7 @@ export const HomeSection = z.object({ key: SectionKey, visible: z.boolean() });
 
 export const Home = z.object({
   hero: z.object({
-    eyebrow: text(60), title: text(120), lead: text(280), image: ImageRef,
+    eyebrow: text(60), title: text(120), lead: text(280), image: ImageRef, inset: ImageRef.optional(),
     primaryCta: z.object({ label: text(40), href: text(120) }),
     secondaryCta: z.object({ label: text(40), href: text(120) }),
     chips: z.array(text(40)).max(4),
@@ -76,11 +76,13 @@ export const Home = z.object({
   why: z.array(z.object({ title: text(60), body: text(240) })).max(6),
   journey: z.array(z.object({ title: text(60), body: text(280), image: ImageRef })).min(2).max(8),
   seasonal: z.object({ title: text(80), lead: text(240), productIds: z.array(slug).max(8) }),
+  training: z.object({ eyebrow: text(40), title: text(100), lead: text(300), image: ImageRef, points: z.array(text(80)).max(5), cta: z.object({ label: text(40), href: text(120) }) }),
   cta: z.object({ title: text(100), lead: text(200) }),
   sections: z.array(HomeSection).min(1),
 });
 export type Home = z.infer<typeof Home>;
 
+export const Service = z.object({ id: slug, title: text(60).min(1), summary: text(240), points: z.array(text(100)).max(8), image: ImageRef });
 export const Faq = z.object({ id: slug, q: text(160), a: text(800) });
 export const GalleryItem = z.object({ image: ImageRef });
 export const About = z.object({
@@ -91,6 +93,7 @@ export const About = z.object({
 export const ContentShape = z.object({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   site: Site, home: Home, about: About,
+  services: z.array(Service).max(8),
   categories: z.array(Category).max(24),
   products: z.array(Product).max(400),
   faq: z.array(Faq).max(40),

@@ -1,6 +1,7 @@
 import type { ZodTypeAny } from 'zod';
 import { useState } from 'react';
 import { MediaPicker } from './MediaPicker';
+import { thumb } from '../lib/images';
 import { Field } from './ui';
 import { discriminator, elementOf, emptyFor, enumValues, isImageRef, isOptional, kind, literalOf, maxLen, shapeOf, unionOptions } from '../lib/schema';
 
@@ -77,7 +78,7 @@ function ImageField({ label, value, onChange, issues, path }: { label: string; v
   return (
     <fieldset className="grid gap-3 rounded-xl border border-line p-3"><legend className="px-1 text-[13px] font-semibold text-ink-soft">{label || 'Image'}</legend>
       <div className="flex items-start gap-3">
-        <img src={`/media/${value.id}-320.jpg`} alt="" width={96} height={Math.round((96 * value.height) / value.width)} className="rounded-lg bg-primary-soft object-cover" onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = 'hidden'; }} />
+        <img src={thumb(value.id, value.width)} alt="" width={96} height={Math.round((96 * value.height) / value.width)} className="rounded-lg bg-primary-soft object-cover" onError={(e) => { (e.currentTarget as HTMLImageElement).style.visibility = 'hidden'; }} />
         <div className="grid flex-1 gap-2"><p className="break-all text-xs text-ink-soft">{value.id} · {value.width}×{value.height}</p><button type="button" className="btn justify-self-start" onClick={() => setPick(true)}>Change photo</button></div>
       </div>
       <Field label="Alt text (describe the photo)" error={issues[`${path}.alt`]}>{(a) => <input {...a} className="inp" maxLength={240} value={value.alt} onChange={(e) => onChange({ ...value, alt: e.target.value })} />}</Field>

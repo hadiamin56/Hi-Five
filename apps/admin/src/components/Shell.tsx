@@ -25,11 +25,11 @@ export function Shell({ me }: { me: Me }) {
         <div className="mt-auto border-t border-line p-2 text-[13px]"><p className="truncate font-semibold">{me.email}</p><p className="chip mt-1">{me.role}</p><button className="btn mt-3 w-full" onClick={out}>Sign out</button></div>
       </aside>
       <div className="min-w-0 pb-[calc(64px+env(safe-area-inset-bottom))] md:pb-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-primary px-4 text-white md:hidden"><span className="flex items-center gap-2 font-bold"><Mark light /> Hi-Five Admin</span><a href="/" target="_blank" rel="noopener" className="min-h-11 content-center text-sm font-semibold underline">View site</a></header>
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-primary px-4 text-white md:hidden"><span className="flex items-center gap-2 font-bold"><span className="grid size-8 place-items-center rounded-lg bg-cream"><Mark size={26} /></span> Hi-Five Admin</span><a href="/" target="_blank" rel="noopener" className="min-h-11 content-center text-sm font-semibold underline">View site</a></header>
         <main id="main" tabIndex={-1} className="mx-auto max-w-[1400px] p-4 md:p-6"><Outlet /></main>
       </div>
       <nav aria-label="Admin" className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-5 border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden">
-        {MOBILE.map(([to, l, i]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive ? 'text-primary' : 'text-ink-soft'}`}><span aria-hidden className="text-lg">{i}</span>{l.replace('Visual ', '')}</NavLink>)}
+        {MOBILE.map(([to, l, i]) => <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold ${isActive ? 'text-primary' : 'text-ink-soft'}`}><span aria-hidden className="text-lg">{i}</span>{to === '/editor' ? 'Editor' : l}</NavLink>)}
         <button className="flex min-h-16 flex-col items-center justify-center gap-0.5 text-[11px] font-semibold text-ink-soft" onClick={() => setMore(true)} aria-haspopup="dialog"><span aria-hidden className="text-lg">⋯</span>More</button>
       </nav>
       <Sheet open={more} onOpenChange={setMore} title="More">

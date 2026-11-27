@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadContent } from '../lib/content';
+const c = await loadContent();
+---
+<Base title="Privacy" description="How Hi-Five Agro Skills handles the details you send through this website." path="/privacy">
+  <article class="wrap max-w-3xl py-10 md:py-16">
+    <p class="eyebrow">Privacy</p><h1 class="h1 mt-3">How we handle your details</h1>
+    <div class="mt-8 grid gap-6 text-ink-soft [&_h2]:font-display [&_h2]:text-xl [&_h2]:text-ink [&_ul]:list-disc [&_ul]:pl-6">
+      <p>This page explains what {c.site.name} collects through this website and why. It is a plain-language summary and should be reviewed by the business owner (and, if needed, a legal adviser) before being treated as final.</p>
+      <section><h2>What we collect</h2><ul class="mt-2 grid gap-1"><li>Enquiry form: your name, phone number, optional email, topic and message.</li><li>Basic, cookie-free usage and performance measurements if analytics are enabled. These do not identify you.</li><li>Error reports if the site fails, with personal data removed.</li></ul></section>
+      <section><h2>Why</h2><p>Only to reply to your enquiry about plants, orchard set-up or consultancy. We do not sell your details.</p></section>
+      <section><h2>Spam protection</h2><p>Our form uses Cloudflare Turnstile to tell people from bots. It may process technical data from your browser for that purpose.</p></section>
+      <section><h2>How long we keep it</h2><p>Enquiries are deleted automatically after about 18 months. You can ask us to delete yours sooner.</p></section>
+      <section><h2>WhatsApp, maps and social links</h2><p>When you tap WhatsApp, call, directions, Facebook or YouTube, you leave this site and that service’s own policy applies. The map uses OpenStreetMap tiles.</p></section>
+      <section><h2>Your choices</h2><p>To see, correct or delete your enquiry, call {c.site.phones[0]} or message us on WhatsApp.</p></section>
+    </div>
+  </article>
+</Base>

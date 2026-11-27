@@ -3,20 +3,23 @@
   --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
-  --color-primary: #1e4d2b;
-  --color-primary-deep: #123320;
-  --color-primary-soft: #dce8d2;
-  --color-accent: #b8322a;
-  --color-accent-deep: #8f241e;
-  --color-cream: #f5f0e3;
-  --color-paper: #fbf8f0;
+  --color-primary: #17542a;       /* logo wordmark green */
+  --color-primary-deep: #0f3b1d;
+  --color-primary-soft: #dde9d2;
+  --color-leaf: #4c8a0c;          /* logo leaf green: graphics & progress only */
+  --color-accent: #85650f;        /* logo gold arc, darkened for 4.8:1 text contrast on cream */
+  --color-accent-deep: #6b5009;
+  --color-cream: #f4f1e6;
+  --color-paper: #fbf9f2;
   --color-ink: #14231a;
   --color-ink-soft: #3c4a41;
   --color-bark: #6b4f36;
   --color-line: #d9d2bd;
+  --color-danger: #b3261e;
+  --color-danger-soft: #f8e1de;
 
-  --radius-photo: 28px;
-  --radius-card: 20px;
+  --radius-photo: 20px;
+  --radius-card: 16px;
   --radius-chip: 999px;
 
   --shadow-lift: 0 1px 0 rgb(20 35 26 / 0.04), 0 10px 24px -14px rgb(20 35 26 / 0.28);
@@ -32,7 +35,7 @@
 
 :root {
   --space-gutter: clamp(16px, 4vw, 40px);
-  --space-section: clamp(56px, 9vw, 120px);
+  --space-section: clamp(48px, 7vw, 88px);
   --nav-h: 64px;
   --appbar-h: 56px;
   --safe-b: env(safe-area-inset-bottom, 0px);

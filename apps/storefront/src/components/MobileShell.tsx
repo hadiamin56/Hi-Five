@@ -38,7 +38,7 @@ export default function MobileShell({ site, initialPath }: { site: Content['site
     { k: 'home', label: 'Home', href: '/', on: path === '/' }, { k: 'shop', label: 'Shop', href: '/shop', on: is('/shop') || is('/product') },
     { k: 'cat', label: 'Category', href: '/category', on: is('/category') },
   ] as const;
-  const moreOn = ['/about', '/gallery', '/faq', '/contact'].some(is);
+  const moreOn = ['/services', '/calculator', '/about', '/gallery', '/faq', '/contact', '/privacy'].some(is);
   const hideFab = typing || path === '/contact' || more;
 
   const link = 'flex min-h-12 items-center gap-3 rounded-2xl px-3 text-[17px] font-medium hover:bg-primary/8 active:bg-primary/12';
@@ -66,7 +66,7 @@ export default function MobileShell({ site, initialPath }: { site: Content['site
 
       <Sheet open={more} onOpenChange={$moreOpen.set} title="More" returnFocusTo={moreBtn}>
         <ul className="mt-3 grid gap-0.5" role="list">
-          {[['/about', 'Our story'], ['/gallery', 'Gallery'], ['/faq', 'FAQ'], ['/contact', 'Contact & enquiry']].map(([h, l]) => (
+          {[['/services', 'Services'], ['/calculator', 'Plant calculator'], ['/about', 'Our story'], ['/gallery', 'Gallery'], ['/faq', 'FAQ'], ['/contact', 'Contact & enquiry'], ['/privacy', 'Privacy']].map(([h, l]) => (
             <li key={h}><a href={h} className={link} onClick={() => $moreOpen.set(false)}>{l}</a></li>
           ))}
           <li><button type="button" className={`${link} w-full text-left`} onClick={() => { $moreOpen.set(false); $searchOpen.set(true); }}>Search products</button></li>

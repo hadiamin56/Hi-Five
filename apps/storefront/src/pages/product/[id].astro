@@ -18,10 +18,10 @@ const ld = { '@context': 'https://schema.org', '@type': 'Product', name: p.name,
   <article class="wrap py-8 md:py-16">
     <nav aria-label="Breadcrumb" class="text-sm text-ink-soft"><a href="/shop" class="hover:underline">Shop</a> / <a href={`/category/${cat.id}`} class="hover:underline">{cat.name}</a></nav>
     <div class="mt-5 grid gap-8 md:grid-cols-12 md:gap-14">
-      <div class="photo aspect-[4/5] md:col-span-5"><Picture image={p.image} priority sizes="(max-width: 860px) 100vw, 42vw" maxWidth={1200} /></div>
+      <div class="photo aspect-[5/4] md:col-span-5 md:aspect-square"><Picture image={p.image} priority sizes="(max-width: 860px) 100vw, 480px" /></div>
       <div class="md:col-span-7 md:pt-6">
         <p class="eyebrow">{cat.name}</p><h1 class="h2 mt-3">{p.name}</h1>
-        <p class="mt-4 text-2xl font-semibold text-primary">{priceLabel(c.site, p)}</p>
+        <p class="mt-4 text-xl font-semibold text-primary">{priceLabel(c.site, p)}</p>
         <p class="lead mt-5">{p.description}</p>
         <ul class="mt-5 flex flex-wrap gap-2" role="list">{p.highlights.map((h) => <li class="chip chip-outline">{h}</li>)}</ul>
         <div class="mt-8 flex flex-wrap gap-3">

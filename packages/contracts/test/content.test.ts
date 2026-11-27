@@ -15,8 +15,9 @@ describe('content model', () => {
   });
   it('public snapshot hides non-active products', () => {
     const c = structuredClone(defaultContent);
+    const before = c.products.filter((p) => p.status === 'active').length;
     c.products[0]!.status = 'hidden';
-    expect(toPublic(c).products.length).toBe(c.products.length - 1);
+    expect(toPublic(c).products.length).toBe(before - 1);
   });
 });
 describe('rbac', () => {
