@@ -20,3 +20,31 @@ export function sniff(buf: Uint8Array): 'jpeg' | 'png' | 'webp' | null {
 }
 
 export const LIMITS = { maxBytes: 12 * 1024 * 1024, minSide: 600, maxSide: 8000 } as const;
+
+/** Pure-JS header parsing so Workers can validate dimensions authoritatively without Sharp. */
+export function dimensions(b: Uint8Array): { width: number; height: number } | null {
+  const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+  const kind = sniff(b);
+  try {
+    if (kind === 'png') return { width: dv.getUint32(16), height: dv.getUint32(20) };
+    if (kind === 'jpeg') {
+      let i = 2;
+      while (i + 9 < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1]!;
+        if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return { height: dv.getUint16(i + 5), width: dv.getUint16(i + 7) };
+        i += 2 + dv.getUint16(i + 2);
+      }
+      return null;
+    }
+    if (kind === 'webp') {
+      const t = String.fromCharCode(b[12]!, b[13]!, b[14]!, b[15]!);
+      if (t === 'VP8X') return { width: 1 + (b[24]! | (b[25]! << 8) | (b[26]! << 16)), height: 1 + (b[27]! | (b[28]! << 8) | (b[29]! << 16)) };
+      if (t === 'VP8 ') return { width: dv.getUint16(26, true) & 0x3fff, height: dv.getUint16(28, true) & 0x3fff };
+      if (t === 'VP8L') { const v = dv.getUint32(21, true); return { width: (v & 0x3fff) + 1, height: ((v >> 14) & 0x3fff) + 1 }; }
+    }
+  } catch { /* truncated */ }
+  return null;
+}
+export const EXT = { jpeg: 'jpg', png: 'png', webp: 'webp' } as const;
+export const MIME = { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' } as const;

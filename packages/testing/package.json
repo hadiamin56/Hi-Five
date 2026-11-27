@@ -1,0 +1,5 @@
+{ "name": "@hifive/testing", "version": "0.1.0", "private": true, "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p .", "lint": "tsc -p ." },
+  "dependencies": { "@hifive/contracts": "workspace:*", "@hifive/publishing": "workspace:*" },
+  "devDependencies": { "typescript": "~5.7.3" } }

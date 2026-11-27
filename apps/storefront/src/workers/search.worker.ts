@@ -13,8 +13,8 @@ self.onmessage = async (e: MessageEvent<{ id: number; url: string; q: string; ca
   const { id, url, q, category } = e.data;
   try {
     await init(url);
-    const filter = category && category !== 'all' ? (r: { categoryId?: string }) => r.categoryId === category : undefined;
-    const hits = ms!.search(q, { prefix: true, fuzzy: 0.2, boost: { name: 3 }, combineWith: 'AND', ...(filter ? { filter } : {}) });
+    const filter = category && category !== 'all' ? (r: { categoryId?: unknown }) => r.categoryId === category : undefined;
+    const hits = ms!.search(q, { prefix: true, fuzzy: 0.2, boost: { name: 3 }, combineWith: 'AND', ...(filter ? { filter: filter as (r: unknown) => boolean } : {}) });
     (self as unknown as Worker).postMessage({ id, ids: hits.slice(0, 24).map((h) => String(h.id)) });
   } catch { (self as unknown as Worker).postMessage({ id, ids: [], error: true }); }
 };

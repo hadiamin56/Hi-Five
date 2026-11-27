@@ -1,0 +1,9 @@
+rules_version = '2';
+// ALL client access is denied. The Cloudflare Worker uses a service account (which bypasses rules)
+// and is the only reader/writer. This keeps authorization in one audited place (the API) and means a
+// leaked web API key cannot read enquiries or content.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} { allow read, write: if false; }
+  }
+}

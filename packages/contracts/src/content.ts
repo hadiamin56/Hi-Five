@@ -88,14 +88,15 @@ export const About = z.object({
   values: z.array(z.object({ title: text(60), body: text(240) })).max(6),
 });
 
-export const Content = z.object({
+export const ContentShape = z.object({
   schemaVersion: z.literal(CONTENT_SCHEMA_VERSION),
   site: Site, home: Home, about: About,
   categories: z.array(Category).max(24),
   products: z.array(Product).max(400),
   faq: z.array(Faq).max(40),
   gallery: z.array(GalleryItem).max(60),
-}).superRefine((c, ctx) => {
+});
+export const Content = ContentShape.superRefine((c, ctx) => {
   const cats = new Set(c.categories.map((x) => x.id));
   c.products.forEach((p, i) => {
     if (!cats.has(p.categoryId)) ctx.addIssue({ code: 'custom', path: ['products', i, 'categoryId'], message: 'Unknown category' });
@@ -117,3 +118,17 @@ export const SnapshotManifest = z.object({
   publishedBy: z.string(),
 });
 export type SnapshotManifest = z.infer<typeof SnapshotManifest>;
+
+/** Draft document = everything except products (products live in their own collection for efficient admin queries). */
+export const DraftContent = ContentShape.omit({ products: true });
+export type DraftContent = z.infer<typeof DraftContent>;
+export const composeContent = (d: DraftContent, products: Product[]): Content => ({ ...d, products });
+export const splitContent = (c: Content): { draft: DraftContent; products: Product[] } => { const { products, ...draft } = c; return { draft, products }; };
+
+export const MediaAsset = z.object({
+  id: slug, filename: text(160), contentType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
+  bytes: z.number().int().positive(), width: z.number().int().positive().optional(), height: z.number().int().positive().optional(),
+  alt: text(240).default(''), caption: text(120).default(''), tags: z.array(text(30)).max(10).default([]),
+  status: z.enum(['uploaded', 'processing', 'ready', 'failed']), createdAt: z.string(), createdBy: z.string(),
+});
+export type MediaAsset = z.infer<typeof MediaAsset>;

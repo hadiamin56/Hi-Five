@@ -1,6 +1,6 @@
 {
   "name": "@hifive/image-pipeline", "version": "0.1.0", "private": true, "type": "module",
-  "exports": { ".": "./src/variants.ts" },
+  "exports": { ".": "./src/variants.ts", "./process": "./src/process.ts" },
   "scripts": {
     "generate": "node --experimental-strip-types src/generate.ts",
     "typecheck": "tsc -p .", "lint": "tsc -p .", "test": "vitest run"

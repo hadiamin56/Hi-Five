@@ -19,7 +19,7 @@ export default function ContactForm({ productId: pid, productName }: { productId
   const [token, setToken] = useState('');
   const [message, setMessage] = useState(productName ? `I would like rates and availability for ${productName}.` : '');
   const [topic, setTopic] = useState<string>('plants');
-  const tsEl = useRef<HTMLDivElement>(null); const tsId = useRef<string>(); const loaded = useRef(false);
+  const tsEl = useRef<HTMLDivElement>(null); const tsId = useRef<string | undefined>(undefined); const loaded = useRef(false);
   const id = useId(); const summary = useRef<HTMLDivElement>(null);
 
   useEffect(() => { if (!productName) db.draft.get('enquiry').then((d) => { if (d) { setMessage(d.message); setTopic(d.topic); } }).catch(() => {}); }, [productName]);
@@ -32,7 +32,7 @@ export default function ContactForm({ productId: pid, productName }: { productId
     document.head.append(s);
   };
 
-  async function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const parsed = EnquiryInput.safeParse({ name: f.get('name'), phone: f.get('phone'), email: f.get('email') || undefined, topic, message, productId, website: f.get('website') ?? '', turnstileToken: token || 'pending' });
