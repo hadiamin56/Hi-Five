@@ -13,12 +13,12 @@ export function collectImageIds(v: unknown, out = new Set<string>()): Set<string
   return out;
 }
 
-export async function requestUpload(d: Deps, a: Actor, body: unknown, origin: string) {
+export async function requestUpload(d: Deps, a: Actor, body: unknown) {
   need(a, 'media:write');
   const r = UploadRequest.safeParse(body); if (!r.success) throw new HttpError('validation_failed', 'Unsupported upload', r.error.issues);
   const id = `m-${d.uid().replace(/-/g, '').slice(0, 12)}`; // server-generated: no collisions, no path tricks
   const ticket = await sign(d.env.UPLOAD_SIGNING_SECRET, { id, ct: r.data.contentType, size: r.data.size, by: a.email, name: r.data.filename.replace(/[^\w.\- ]/g, '_').slice(0, 160) }, TICKET_TTL, d.now().getTime());
-  return { id, uploadUrl: `${origin}/v1/admin/media/upload/${ticket}`, expiresInSec: TICKET_TTL };
+  return { id, uploadPath: `/v1/admin/media/upload/${ticket}`, expiresInSec: TICKET_TTL };
 }
 
 /** Authoritative validation: size, magic bytes vs declared type, and decoded dimensions. Never trusts the client. */

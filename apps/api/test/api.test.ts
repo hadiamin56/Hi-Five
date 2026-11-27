@@ -155,8 +155,8 @@ describe('enquiries', () => {
 });
 
 describe('media', () => {
-  const ticketFor = async (s: Awaited<ReturnType<typeof setup>>, size: number, ct = 'image/png') => (await (await s.req('POST', '/v1/admin/media/uploads', { as: 'editor', body: { filename: 'a b.png', contentType: ct, size } })).json()) as { id: string; uploadUrl: string };
-  const put = (s: Awaited<ReturnType<typeof setup>>, t: { uploadUrl: string }, b: Uint8Array, as: 'editor' | 'owner' = 'editor') => s.req('PUT', new URL(t.uploadUrl).pathname, { as, raw: b });
+  const ticketFor = async (s: Awaited<ReturnType<typeof setup>>, size: number, ct = 'image/png') => (await (await s.req('POST', '/v1/admin/media/uploads', { as: 'editor', body: { filename: 'a b.png', contentType: ct, size } })).json()) as { id: string; uploadPath: string };
+  const put = (s: Awaited<ReturnType<typeof setup>>, t: { uploadPath: string }, b: Uint8Array, as: 'editor' | 'owner' = 'editor') => s.req('PUT', t.uploadPath, { as, raw: b });
   it('accepts a valid image, preserves the original, queues processing', async () => {
     const s = await setup(); const b = pngBytes(1200, 900); const t = await ticketFor(s, b.length);
     const r = await put(s, t, b); expect(r.status).toBe(201);

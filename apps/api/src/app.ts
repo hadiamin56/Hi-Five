@@ -151,7 +151,7 @@ export function createApp(getDeps: (c: Context<AppEnv>) => Deps) {
   app.openapi(op('delete', '/v1/admin/products/{id}', 'products', 'Permanently delete an archived product', { params: idParam }), H(async (c) => c.json(await products.removeProduct(D(c), A(c), V(c, 'param').id), 200)));
 
   // ---- admin: media --------------------------------------------------------
-  app.openapi(op('post', '/v1/admin/media/uploads', 'media', 'Request a short-lived upload ticket', { body: UploadRequest }), H(async (c) => c.json(await media.requestUpload(D(c), A(c), V(c, 'json'), new URL(c.req.url).origin), 200)));
+  app.openapi(op('post', '/v1/admin/media/uploads', 'media', 'Request a short-lived upload ticket', { body: UploadRequest }), H(async (c) => c.json(await media.requestUpload(D(c), A(c), V(c, 'json')), 200)));
   app.put('/v1/admin/media/upload/:ticket', async (c) => { const len = Number(c.req.header('content-length') ?? 0); if (len > 12 * 1024 * 1024) throw new HttpError('bad_request', 'File too large'); return c.json(await media.receiveUpload(D(c), A(c), c.req.param('ticket'), new Uint8Array(await c.req.arrayBuffer())), 201); });
   app.openapi(op('get', '/v1/admin/media', 'media', 'List media', { query: page.extend({ q: z.string().max(80).optional() }) }), H(async (c) => c.json(await media.listMedia(D(c), A(c), V(c, 'query')), 200)));
   app.openapi(op('patch', '/v1/admin/media/{id}', 'media', 'Edit alt/caption/tags', { params: idParam, body: MediaPatch }), H(async (c) => c.json(await media.patchMedia(D(c), A(c), V(c, 'param').id, V(c, 'json')), 200)));

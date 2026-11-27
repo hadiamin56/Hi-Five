@@ -3,7 +3,7 @@ import { defaultContent } from '@hifive/contracts/defaults';
 import { AuthError, type FirebaseAuth, type VerifiedUser } from '@hifive/auth';
 import { PATHS } from '@hifive/publishing';
 import { MemoryBlobs, MemoryStore, fakeClock, seqIds } from '@hifive/testing';
-import { createApp } from '../src/app';
+import { createApp } from '../src/app.ts';
 import type { Deps, Kv } from '../src/types';
 
 const ORIGIN = 'https://example.com';
