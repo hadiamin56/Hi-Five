@@ -1,0 +1,14 @@
+# Netlify config for the public storefront (static site).
+# Leave "Base directory" EMPTY in the Netlify UI: this is a pnpm monorepo and must build from the repo root.
+[build]
+  command = "pnpm --filter @hifive/storefront build"
+  publish = "apps/storefront/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Set these in Netlify → Site configuration → Environment variables:
+  #   PUBLIC_SITE_URL = https://<your-site>.netlify.app   (canonical URLs, sitemap, social cards)
+  #   PUBLIC_API_URL  = https://<your-api>                (enquiry form; leave unset until the API is deployed)
+
+# Unknown URLs get the custom 404 page (Netlify serves /404.html automatically).
+# Extensionless URLs such as /shop resolve to shop.html by default; _headers and _redirects are produced by the build.
